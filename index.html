@@ -33,9 +33,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/cookie.css">
-  <link rel="stylesheet" href="css/pages.css">
-
-  <script src="https://unpkg.com/phosphor-icons"></script>  
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{font-family:'Poppins',sans-serif;background:#f8fafc;color:#0f172a;overflow-x:hidden;scroll-behavior:smooth;line-height:1.6}
@@ -217,22 +214,987 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;}}
 @media(max-width:600px){section{padding:64px 20px;}.hero{padding:60px 20px 48px;min-height:auto;}.hero-stats{gap:24px;}.footer-inner{grid-template-columns:1fr;gap:28px;}.footer-bottom{flex-direction:column;text-align:center;}.news-grid,.news-skeleton-grid{grid-template-columns:1fr;}}
+
+
+
+
+
+
+
+
+
+/* UCM modal styles */
+#ucm_modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+  transition: opacity 0.2s;
+}
+#ucm_modal.show {
+  display: flex;
+}
+.ucm_content {
+  background: #fff;
+  border-radius: 28px;
+  padding: 28px 26px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ucm_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.ucm_header h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0b1e3a;
+}
+.ucm_header p {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+.ucm_close {
+  background: #f1f4f9;
+  border: none;
+  border-radius: 40px;
+  padding: 6px 18px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #1f2a44;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: 0.15s;
+}
+.ucm_close:hover {
+  background: #e2e8f0;
+}
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  background: #f0f4fe;
+  padding: 0.4rem 1.2rem;
+  border-radius: 60px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #1f2a44;
+  margin-bottom: 1.5rem;
+}
+.step-indicator span:last-child {
+  background: white;
+  padding: 0.2rem 1rem;
+  border-radius: 40px;
+  color: #3b7cff;
+}
+.checker-panel {
+  background: #f9fafc;
+  border-radius: 1.5rem;
+  padding: 1.8rem 1.8rem 1.5rem;
+  border: 1px solid #e9edf4;
+  min-height: 240px;
+}
+.step-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0b1e3a;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.badge-step {
+  background: #3b7cff;
+  color: white;
+  border-radius: 40px;
+  padding: 0.1rem 0.9rem;
+  font-size: 0.7rem;
+}
+.field-group { display: flex; flex-direction: column; gap: 0.9rem; }
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  align-items: center;
+}
+.field-row label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #1f2a44;
+  min-width: 100px;
+}
+.field-row select,
+.field-row input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid #dce2ec;
+  background: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  transition: 0.15s;
+  color: #0b1e3a;
+}
+.field-row select:focus,
+.field-row input:focus {
+  border-color: #3b7cff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 124, 255, 0.15);
+}
+.subject-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+  background: white;
+  padding: 0.5rem 1rem 0.5rem 1.2rem;
+  border-radius: 40px;
+  border: 1px solid #e3e9f2;
+  margin-bottom: 6px;
+}
+.subject-entry select {
+  flex: 2;
+  min-width: 130px;
+  border: none;
+  background: transparent;
+  padding: 0.3rem 0.2rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+  border-bottom: 1.5px dashed #d0d9e8;
+  border-radius: 0;
+  font-family: 'Poppins', sans-serif;
+}
+.subject-entry select:focus {
+  border-bottom-color: #3b7cff;
+  outline: none;
+}
+.subject-entry input {
+  width: 80px;
+  border: none;
+  background: transparent;
+  padding: 0.3rem 0.2rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+  border-bottom: 1.5px dashed #d0d9e8;
+  border-radius: 0;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+.subject-entry input:focus {
+  border-bottom-color: #3b7cff;
+  outline: none;
+}
+.subject-entry .idx {
+  font-weight: 600;
+  color: #4b5a74;
+  font-size: 0.75rem;
+  width: 22px;
+}
+.subject-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+}
+.subject-actions button {
+  padding: 0.3rem 1.2rem;
+  font-size: 0.8rem;
+  border-radius: 40px;
+  border: 1.5px solid #dce2ec;
+  background: white;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  transition: 0.15s;
+}
+.subject-actions button:hover {
+  background: #f0f4fe;
+  border-color: #b0c4e0;
+}
+.subject-actions button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.text-muted {
+  font-size: 0.8rem;
+  color: #6b7a93;
+  align-self: center;
+}
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+.btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-outline {
+  background: #fff;
+  border: 1.5px solid #dce2ec;
+  color: #1f2a44;
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: #3b7cff;
+  color: #3b7cff;
+}
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.review-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid #e9edf4;
+}
+.review-card p { margin: 0.2rem 0; font-size: 0.9rem; }
+.review-card strong { color: #1f2a44; }
+.result-box {
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 20px;
+  background: #f0f4fe;
+  border: 1px solid #d6e2f5;
+  transition: 0.2s;
+}
+.result-box.green {
+  background: #e3f7ec;
+  border-color: #45c48b;
+}
+.result-box.red {
+  background: #ffe9ea;
+  border-color: #ff7a7a;
+}
+.result-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.result-title .green { color: #0d7c4a; }
+.result-title .red { color: #bd2c2c; }
+.result-detail {
+  font-size: 0.85rem;
+  color: #1a2b4a;
+  margin-top: 0.3rem;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+}
+.error-msg {
+  color: #bd2c2c;
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+@media (max-width: 640px) {
+  .ucm_content { padding: 20px 16px; }
+  .field-row { flex-direction: column; align-items: stretch; }
+  .field-row label { min-width: auto; }
+  .field-row select, .field-row input { min-width: auto; }
+  .subject-entry { flex-wrap: wrap; }
+  .btn-group { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== UNIVERSITY CHECKER SECTION ===== */
+.checker-section {
+  background: #ffffff;
+  padding: 80px 24px;
+  border-bottom: 1px solid #eef2f6;
+}
+.checker-section .checker-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.checker-section .section-header {
+  margin-bottom: 40px;
+}
+.checker-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 40px 36px;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.checker-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.08);
+}
+.checker-card .checker-icon {
+  width: 72px;
+  height: 72px;
+  background: #eff6ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: #2563eb;
+}
+.checker-card .checker-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.checker-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.checker-card p {
+  font-size: 0.95rem;
+  color: #64748b;
+  max-width: 480px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+}
+.checker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 60px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+}
+.checker-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37, 99, 235, 0.35);
+}
+.checker-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.checker-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+.checker-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 0.82rem;
+  color: #475569;
+}
+.checker-feature svg {
+  width: 18px;
+  height: 18px;
+  stroke: #2563eb;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .checker-card { padding: 28px 20px; }
+  .checker-features { grid-template-columns: 1fr; gap: 10px; }
+  .checker-feature { justify-content: flex-start; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*Hero carousel*/
+
+.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;background:linear-gradient(160deg,#0f172a 0%,#1e3a8a 60%,#2563eb 100%);position:relative;overflow:hidden;}
+.hero-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 18px;border-radius:99px;margin-bottom:28px;}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:20px;letter-spacing:-.02em;}
+.hero h1 span{color:#93c5fd;}
+.hero p{font-size:clamp(1rem,2.5vw,1.2rem);color:rgba(255,255,255,.75);line-height:1.7;max-width:580px;margin:0 auto 40px;}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-hero-primary{padding:15px 32px;background:#fff;color:#2563eb;font-size:1rem;font-weight:700;border:none;border-radius:14px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(0,0,0,.2);display:inline-block;}
+.btn-hero-primary:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.28);}
+.btn-hero-outline{padding:15px 32px;background:transparent;color:#fff;font-size:1rem;font-weight:600;border:2px solid rgba(255,255,255,.4);border-radius:14px;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s;display:inline-block;}
+.btn-hero-outline:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:56px;flex-wrap:wrap;}
+.hero-stat{color:#fff;text-align:center;}
+.hero-stat-number{font-size:2rem;font-weight:800;display:block;letter-spacing:-.02em;}
+.hero-stat-label{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:2px;display:block;}
+
+/* ===== HERO CAROUSEL - FIXED DISSOLVE TRANSITION ===== */
+.hero-carousel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-carousel .slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: dissolve1 15s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.hero-carousel .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay for better text readability */
+.hero-carousel .slide .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  z-index: 1;
+}
+
+/* Individual dissolve animations for each slide */
+/* Slide 1: 0s - 5s visible, then fade out */
+@keyframes dissolve1 {
+  0% { opacity: 0; }
+  5% { opacity: 1; }        /* Fade in: 0-0.75s */
+  28% { opacity: 1; }       /* Hold: 0.75s-4.2s (3.45s hold) */
+  33% { opacity: 0; }       /* Fade out: 4.2s-5s */
+  100% { opacity: 0; }
+}
+
+/* Slide 2: 5s - 10s visible */
+@keyframes dissolve2 {
+  0% { opacity: 0; }
+  5% { opacity: 0; }
+  38% { opacity: 0; }
+  43% { opacity: 1; }       /* Fade in: 5s-5.75s */
+  66% { opacity: 1; }       /* Hold: 5.75s-9.2s (3.45s hold) */
+  71% { opacity: 0; }       /* Fade out: 9.2s-10s */
+  100% { opacity: 0; }
+}
+
+/* Slide 3: 10s - 15s visible, then loop back to slide 1 */
+@keyframes dissolve3 {
+  0% { opacity: 0; }
+  5% { opacity: 0; }
+  38% { opacity: 0; }
+  71% { opacity: 0; }
+  76% { opacity: 1; }       /* Fade in: 10s-10.75s */
+  99% { opacity: 1; }       /* Hold: 10.75s-14.2s (3.45s hold) */
+  100% { opacity: 0; }      /* Fade out: 14.2s-15s */
+}
+
+.hero-carousel .slide:nth-child(1) { animation-name: dissolve1; animation-delay: 0s; }
+.hero-carousel .slide:nth-child(2) { animation-name: dissolve2; animation-delay: 0s; }
+.hero-carousel .slide:nth-child(3) { animation-name: dissolve3; animation-delay: 0s; }
+
+/* Pause animation on hover */
+.hero-carousel:hover .slide {
+  animation-play-state: paused;
+}
+
+/* ===== END HERO CAROUSEL ===== */
+
+
+@media (max-width: 380px) {
+  .hero {
+    min-height: 82vh;
+    padding: 50px 12px 32px;
+  }
+  .hero h1 {
+    font-size: clamp(1.5rem, 7vw, 1.8rem);
+  }
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-hero-primary,
+  .btn-hero-outline {
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+  }
+  .hero-stats {
+    gap: 12px;
+  }
+  .hero-stat-number {
+    font-size: 1.2rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   QUERYCREST LEARNING HUB SECTION
+========================================== */
+
+.learning-section {
+  padding: 96px 24px;
+  background: #f8fafc;
+}
+
+.learning-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Existing section-header, section-label,
+   section-title and section-sub classes
+   are reused from the homepage. */
+
+.learning-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.learning-feature:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+}
+
+.learning-feature-content {
+  min-width: 0;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.learning-feature-eyebrow {
+  color: #2563eb;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.learning-feature-content h3 {
+  color: #0f172a;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.learning-feature-content h3 span {
+  color: #2563eb;
+}
+
+.learning-feature-content > p {
+  color: #64748b;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+.learning-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.learning-subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  color: #1d4ed8;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.learning-subject svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.learning-feature-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 23px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.learning-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.learning-price small {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.learning-price strong {
+  color: #0f172a;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.learning-price strong span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.learning-feature-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  background: #2563eb;
+  color: #fff !important;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.learning-feature-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.learning-feature-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Student photograph */
+
+.learning-feature-image {
+  position: relative;
+  min-width: 0;
+  min-height: 420px;
+  overflow: hidden;
+  background: #dbeafe;
+}
+
+.learning-feature-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s;
+}
+
+.learning-feature:hover .learning-feature-image img {
+  transform: scale(1.04);
+}
+
+.learning-image-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 10px;
+  color: #1d4ed8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.learning-image-label svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .learning-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .learning-feature-content {
+    padding: 36px 32px;
+  }
+
+  .learning-feature-image {
+    min-height: 330px;
+  }
+}
+
+/* Mobile - matches existing homepage spacing */
+
+@media (max-width: 600px) {
+  .learning-section {
+    padding: 64px 20px;
+  }
+
+  .learning-feature {
+    border-radius: 16px;
+  }
+
+  .learning-feature-content {
+    padding: 28px 22px;
+  }
+
+  .learning-feature-content h3 {
+    font-size: 1.7rem;
+  }
+
+  .learning-feature-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .learning-feature-btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .learning-feature-image {
+    min-height: 250px;
+  }
+
+  .learning-image-label {
+    bottom: 14px;
+    left: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .learning-feature-content {
+    padding: 24px 17px;
+  }
+
+  .learning-subject {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-feature-image img,
+  .learning-feature-btn {
+    transition: none;
+  }
+
+  .learning-feature:hover .learning-feature-image img,
+  .learning-feature-btn:hover {
+    transform: none;
+  }
+}
+
+
+/* ===== Scoped visual polish: navigation, announcement, hero handoff, trust strip ===== */
+header{height:70px;padding-inline:clamp(16px,3vw,44px);gap:18px;background:rgba(255,255,255,.94)!important;box-shadow:0 8px 28px rgba(15,23,42,.055);border-bottom:1px solid rgba(148,163,184,.22)}
+header h1{display:flex;align-items:center;gap:10px;font-size:1.03rem;letter-spacing:-.025em;overflow:visible;text-overflow:clip;line-height:1.2}
+.qc-header-logo{display:block;width:38px;height:38px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 5px rgba(37,99,235,.12))}
+.qc-brand-suffix{color:#334155;font-weight:500;letter-spacing:-.035em}
+#nav-links{gap:2px}
+#nav-links a{font-size:.82rem;padding:9px 10px;transition:background .2s,color .2s,transform .2s}
+#nav-links a:focus-visible,.hamburger:focus-visible,.nav-close-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+#nav-links a.login-btn{border-radius:999px;padding:10px 16px;box-shadow:0 4px 12px rgba(37,99,235,.18)}
+#nav-links a.login-btn:hover{transform:translateY(-1px)}
+
+
+.top-marquee {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  z-index: 1999;
+
+  min-height: 44px;
+  margin-top: 0;
+  padding: 10px 24px;
+
+  background: linear-gradient(105deg, #142c57, #1d4ed8 58%, #244e95);
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 4px 16px rgba(15,23,42,.12);
+  overflow: hidden;
+}
+.hero {
+  margin-top: 108px;
+}
+.top-marquee::before{content:'✦';position:absolute;left:19px;top:50%;transform:translateY(-50%);z-index:2;color:#bfdbfe;font-size:15px}
+.top-marquee::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#142c57 0%,transparent 9%,transparent 91%,#244e95 100%)}
+.top-marquee p,.top-marquee marquee{width:100%;margin:0;color:#fff;line-height:1.5}
+.top-marquee marquee{display:block}
+.hero{isolation:isolate}
+.hero::before{content:'';position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(to bottom,rgba(238,245,255,0),rgba(238,245,255,.14) 42%,#eef5ff 100%);z-index:1;pointer-events:none}
+.trust-section{position:relative;isolation:isolate;background:linear-gradient(180deg,#eef5ff 0%,#eaf2ff 65%,#f5f8ff 100%);padding:44px 24px 52px;border-bottom:1px solid #e2eaf8}
+.trust-inner{gap:20px;justify-content:center;max-width:1100px}
+.trust-item{flex:1 1 190px;max-width:250px;padding:14px 12px;color:#17315d;border-right:1px solid rgba(37,99,235,.12)}
+.trust-item:last-child{border-right:0}
+.trust-number{font-size:clamp(1.7rem,3vw,2.15rem);line-height:1.2;color:#1d4ed8}
+.trust-label{color:#526782;margin-top:7px;font-weight:500}
+@media(max-width:1180px){
+  header{padding-inline:20px}
+  .hamburger{display:block!important;margin-left:auto;border:1px solid #dbeafe;border-radius:10px;width:40px;height:40px;display:flex!important;align-items:center;justify-content:center}
+  #nav-links{display:none!important;position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:100vh!important;height:100dvh!important;background:#0f172a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;flex-direction:column!important;align-items:flex-start!important;padding:72px 32px 40px!important;z-index:3000!important;gap:0!important;overflow-y:auto!important}
+  #nav-links.show{display:flex!important}
+  #nav-links a{color:rgba(255,255,255,.85)!important;font-size:1.05rem!important;padding:14px 0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;width:100%!important;border-radius:0!important;background:transparent!important}
+  #nav-links a.login-btn{background:#2563eb!important;color:#fff!important;border-radius:10px!important;padding:14px 20px!important;border-bottom:none!important;margin-top:16px!important;text-align:center!important}
+  .nav-close-btn{display:block!important;position:absolute!important;top:18px!important;right:22px!important;font-size:1.9rem!important;color:rgba(255,255,255,.7)!important;background:none!important;border:none!important;cursor:pointer!important;line-height:1!important;z-index:3001!important}
+}
+@media(max-width:600px){
+  header{height:64px;padding-inline:15px;gap:8px}
+  header h1{font-size:.91rem;gap:7px}
+  .qc-header-logo{width:33px;height:33px}
+  
+  .top-marquee::before{left:12px}
+  .hero::before{height:90px}
+  .trust-section{padding:28px 14px 34px}
+  .trust-inner{gap:0}
+  .trust-item{flex:1 1 45%;max-width:none;padding:15px 8px;border-right:0}
+  .trust-number{font-size:1.65rem}
+  .trust-label{font-size:.74rem}
+}
+@media(max-width:360px){.qc-brand-suffix{font-size:.78rem}.qc-header-logo{width:29px;height:29px}}
+@media(prefers-reduced-motion:reduce){#nav-links a{transition:none}}
+/* ===== End scoped visual polish ===== */
+
+/* Mobile: fixed navigation + announcement marquee */
+@media (max-width: 900px) {
+
+  .top-marquee {
+    position: fixed !important;
+    top: 64px !important;
+    left: 0;
+    right: 0;
+    bottom: auto !important;
+    z-index: 1999;
+
+    min-height: 42px;
+    margin-top: 0 !important;
+    padding: 9px 16px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero {
+    margin-top: 106px;
+  }
+}
+
 </style>
 </head>
 <body>
 <header>
-  <h1>QueryCrest Student Portal</h1>
+  <h1><img class="qc-header-logo" src="https://querycrest.com/images/logo.png" alt="QueryCrest logo" width="38" height="38"><span>QueryCrest <span class="qc-brand-suffix">Student Portal</span></span></h1>
   <button class="hamburger" id="hamburger">&#9776;</button>
   <nav id="nav-links">
     <button class="nav-close-btn" id="nav-close">&times;</button>
     <a href="index.html">Home</a>
     <a href="pages/Prospectus.html">Prospectuses</a>
     <a href="pages/about.html.html">About Us</a>
-    <a href="pages/howToApply.html">How to Apply</a>
+    <a href="pages/accommodation.html">Accommodation</a>
     <a href="pages/StudyAbroad.html">Study Abroad</a>
     <a href="affiliate/affiliate-public.html">Become A Partner</a>
     <a href="account/plans.html">Pricing</a>
-    <a href="pages/termsOfService.html">Terms Of Service</a>    
     <a href="pages/FAQ.html">FAQ</a>
     <a href="account/login-signup.html" class="login-btn">My Account</a>
   </nav>
@@ -241,10 +1203,38 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 <div class="top-marquee" id="top-marquee"><p>Loading announcement...</p></div>
 
 <section class="hero">
+    
+    
+    <!-- Carousel Background with dissolve transition -->
+  <div class="hero-carousel" id="heroCarousel" aria-hidden="true">
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80" alt="Students studying together" loading="lazy">
+      <div class="overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=1200&q=80" alt="University graduation ceremony" loading="lazy">
+      <div class="overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://preply.com/wp-content/uploads/2023/10/group-of-college-students-talking.jpg" alt="College students talking" loading="lazy">
+      <div class="overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://querycrest.com/images/hero2.png" alt="College students talking" loading="lazy">
+      <div class="overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://querycrest.com/images/hero3.png" alt="College students talking" loading="lazy">
+      <div class="overlay"></div>
+    </div>
+  </div>
+
+    
+    
   <div class="hero-inner">
-    <span class="hero-badge">South Africa's #1 Student Platform</span>
-    <h1>Apply to University<br><span>Without the Stress</span></h1>
-    <p>QueryCrest guides South African students through every step &mdash; from finding the right programme to submitting a successful application.</p>
+    <span class="hero-badge">Education. Empowerment. excellence.</span>
+    <h1>Apply to University<br><span>The Easy Way</span></h1>
+    <p>Find the right opportunity. Submit your application. Move your future forward. Everything you need to apply for university, college, or a bursary is right here.</p>
     <div class="hero-cta">
       <a href="#" class="btn-hero-primary" onclick="openPreApply();return false;">Start Your Application</a>
       <a href="account/plans.html" class="btn-hero-outline">View Plans</a>
@@ -257,14 +1247,159 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   </div>
 </section>
 
+
+
+
 <div class="trust-section">
   <div class="trust-inner">
-    <div class="trust-item"><span class="trust-number">100+</span><span class="trust-label">Students Helped</span></div>
+    <div class="trust-item"><span class="trust-number">300+</span><span class="trust-label">Registered Students</span></div>
     <div class="trust-item"><span class="trust-number">50+</span><span class="trust-label">Institutions Listed</span></div>
     <div class="trust-item"><span class="trust-number">R60</span><span class="trust-label">Starts From</span></div>
     <div class="trust-item"><span class="trust-number">3.0&#9733;</span><span class="trust-label">Student Rating</span></div>
   </div>
 </div>
+
+
+
+
+
+<!-- ==========================================
+     QUERYCREST LEARNING HUB
+========================================== -->
+<section class="learning-section" id="learning-hub">
+  <div class="learning-container">
+
+    <!-- Same heading structure as How It Works -->
+    <div class="section-header centered">
+      <span class="section-label">New at QueryCrest</span>
+
+      <h2 class="section-title">
+        Introducing QueryCrest Learning Hub
+      </h2>
+
+      <p class="section-sub">
+        Helping Grade 10–12 learners build confidence,
+        improve their understanding and prepare for exams.
+      </p>
+    </div>
+
+    <!-- Featured learning card -->
+    <div class="learning-feature">
+
+      <div class="learning-feature-content">
+        <span class="learning-feature-eyebrow">
+          EXTRA SUPPORT FOR GRADES 10–12
+        </span>
+
+        <h3>
+          Better marks start with
+          <span>better understanding.</span>
+        </h3>
+
+        <p>
+          Get extra help with Mathematics and Physical
+          Sciences through online learning sessions,
+          guided practice and WhatsApp-based support.
+        </p>
+
+        <div class="learning-subjects">
+
+          <div class="learning-subject">
+            <!-- Calculator icon -->
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+              <rect x="5" y="2" width="14"
+                    height="20" rx="2"/>
+              <path d="M8 6h8v4H8z"/>
+              <path d="M8 14h1m3 0h1m3 0h.01
+                       M8 18h1m3 0h1m3 0h.01"/>
+            </svg>
+            <span>Mathematics</span>
+          </div>
+
+          <div class="learning-subject">
+            <!-- Atom icon -->
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+              <circle cx="12" cy="12" r="1"/>
+              <ellipse cx="12" cy="12"
+                       rx="10" ry="4.5"/>
+              <ellipse cx="12" cy="12"
+                       rx="10" ry="4.5"
+                       transform="rotate(60 12 12)"/>
+              <ellipse cx="12" cy="12"
+                       rx="10" ry="4.5"
+                       transform="rotate(120 12 12)"/>
+            </svg>
+            <span>Physical Sciences</span>
+          </div>
+
+        </div>
+
+        <div class="learning-feature-footer">
+          <div class="learning-price">
+            <small>Planned pricing from</small>
+            <strong>R149<span>/month</span></strong>
+          </div>
+
+          <a href="pages/learningHub.html"
+             class="learning-feature-btn">
+            Explore Learning Hub
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Real student photograph -->
+      <div class="learning-feature-image">
+        <img
+          src="https://querycrest.com/images/students.jpg"
+          alt="Students studying together with books and notebooks"
+          loading="lazy"
+          decoding="async"
+        >
+
+        <div class="learning-image-label">
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M12 3 2 9l10 6 10-6-10-6Z"/>
+            <path d="M6 11.5V17c3.5 3 8.5 3 12 0v-5.5"/>
+          </svg>
+          <span>Grades 10–12</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- END LEARNING HUB SECTION -->
+
+
+
+
 
 <section class="how-section">
   <div style="max-width:1100px;margin:0 auto;">
@@ -290,6 +1425,51 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
       <p class="section-sub">From application tracking to bursary discovery &mdash; all in one dashboard.</p>
     </div>
     <div class="services-grid">
+        
+        
+        
+        <div class="service-card">
+          <div class="service-icon">
+            <!-- Book Open icon -->
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 width="26"
+                 height="26"
+                 fill="none"
+                 stroke="#2563eb"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M12 7v14"/>
+              <path d="M3 18V5a2 2 0 0 1 2-2h2
+                       a5 5 0 0 1 5 5
+                       5 5 0 0 1 5-5h2
+                       a2 2 0 0 1 2 2v13
+                       a1 1 0 0 1-1 1h-3
+                       a5 5 0 0 0-5 2
+                       5 5 0 0 0-5-2H4
+                       a1 1 0 0 1-1-1Z"/>
+            </svg>
+          </div>
+        
+          <h3>Grade 10–12 Tutoring</h3>
+        
+          <p>
+            Build confidence in Mathematics and Physical
+            Sciences with online tutoring and
+            WhatsApp-based learning support.
+          </p>
+        
+          <a href="pages/learningHub.html" class="service-link">
+            Explore Learning Hub
+          </a>
+        </div>
+
+
+        
+        
+        
       <div class="service-card"><div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="26"><path d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"/></svg></div><h3>University Applications</h3><p>We guide you through applying to any South African university or college &mdash; step by step, with zero confusion.</p><a href="pages/howToApply.html" class="service-link">Learn more</a></div>
       <div class="service-card"><div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="26"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v.816a3.836 3.836 0 0 0-1.72.756c-.712.566-1.112 1.35-1.112 2.178 0 .829.4 1.612 1.113 2.178.502.4 1.102.647 1.719.756v2.978a2.536 2.536 0 0 1-.921-.421l-.879-.66a.75.75 0 0 0-.9 1.2l.879.66c.533.4 1.169.645 1.821.75V18a.75.75 0 0 0 1.5 0v-.81a4.124 4.124 0 0 0 1.821-.749c.745-.559 1.179-1.344 1.179-2.191 0-.847-.434-1.632-1.179-2.191a4.122 4.122 0 0 0-1.821-.75V8.354c.29.082.559.213.786.393l.415.33a.75.75 0 0 0 .933-1.175l-.415-.33a3.836 3.836 0 0 0-1.719-.755V6Z" clip-rule="evenodd"/></svg></div><h3>Bursaries &amp; NSFAS</h3><p>Find funding that matches your situation. We list bursaries, scholarships, and walk you through the NSFAS process.</p><a href="pages/Bursaries.html" class="service-link">Find funding</a></div>
       <div class="service-card"><div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="26"><path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z"/></svg></div><h3>Prospectuses</h3><p>Download official prospectuses from universities and colleges across South Africa &mdash; all in one place.</p><a href="pages/Prospectus.html" class="service-link">Browse prospectuses</a></div>
@@ -299,6 +1479,738 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     </div>
   </div>
 </section>
+
+
+
+<!-- ===== UNIVERSITY CHECKER SECTION ===== -->
+<section class="checker-section" id="universityChecker">
+  <div class="checker-inner">
+    <div class="section-header centered">
+      <span class="section-label">Eligibility Tool</span>
+      <h2 class="section-title">Check Your University Eligibility</h2>
+      <p class="section-sub">Find out if you qualify for your dream university in minutes.</p>
+    </div>
+    <div class="checker-card">
+      <div class="checker-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h3>University Eligibility Checker</h3>
+      <p>Select your institution, choose a qualification, add your subjects and marks, and instantly see if you meet the requirements.</p>
+      <button class="checker-btn" id="ucm_open_btn_index">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Open University Checker
+      </button>
+      <div class="checker-features">
+        <span class="checker-feature">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          APS Score Calculator
+        </span>
+        <span class="checker-feature">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Subject Requirements
+        </span>
+        <span class="checker-feature">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Real-time Results
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+
+  /* ── UCM Checker (index button) ── */
+  var ucmBtn = document.getElementById('ucm_open_btn_index');
+  if (ucmBtn) {
+    ucmBtn.addEventListener('click', function() {
+      if (typeof window.openUCM === 'function') {
+        window.openUCM();
+      } else {
+        var attempts = 0;
+        var maxAttempts = 10;
+        var checkInterval = setInterval(function() {
+          attempts++;
+          if (typeof window.openUCM === 'function') {
+            clearInterval(checkInterval);
+            window.openUCM();
+          } else if (attempts >= maxAttempts) {
+            clearInterval(checkInterval);
+            var modal = document.getElementById('ucm_modal');
+            if (modal) {
+              modal.classList.add('show');
+              if (typeof window.renderUCMStep === 'function') {
+                window.renderUCMStep();
+              }
+            }
+          }
+        }, 300);
+      }
+    });
+  }
+})();
+</script>
+
+<!-- ===== UCM CHECKER MODAL ===== -->
+<div id="ucm_modal">
+  <div class="ucm_content">
+    <div class="ucm_header">
+      <div>
+        <h2>University Eligibility Checker</h2>
+        <p>Step-by-step: institution, qualification, subjects, check</p>
+      </div>
+      <button class="ucm_close" id="ucm_close_btn">Close</button>
+    </div>
+
+    <div class="step-indicator">
+      <span id="ucmStepDisplay">Step 1 / 4</span>
+      <span id="ucmStepNameDisplay">Institution</span>
+    </div>
+
+    <div id="ucmStepPanel" class="checker-panel"></div>
+
+    <div class="btn-group">
+      <button class="btn btn-outline" id="ucmPrevBtn" disabled>← Back</button>
+      <button class="btn btn-primary" id="ucmNextBtn">Next →</button>
+    </div>
+
+    <div id="ucmResultPanel" class="result-box">
+      <div class="result-title" id="ucmResultTitle">📋 Eligibility</div>
+      <div class="result-detail" id="ucmResultDetail">Complete all steps, then click "Check Eligibility" on the final step.</div>
+
+      <!-- Other qualifications the student also qualifies for 
+      <div id="ucmOtherQualsWrap" style="display:none; margin-top:1rem; padding-top:1rem; border-top:1px dashed #cbd5e1;">
+        <div style="font-weight:700; font-size:0.95rem; color:#0b1e3a; margin-bottom:0.6rem;">
+          You also qualify for these at the same institution:
+        </div>
+        <div id="ucmOtherQualsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>-->
+    </div>
+  </div>
+</div>
+
+<!-- ===== UCM CHECKER SCRIPT ===== -->
+<script>
+(function() {
+
+  const API_BASE = "https://xkjsydeavdcarwkthppz.supabase.co/functions/v1";
+  const ORIGIN = window.location.origin;
+
+  // ---- Mutually exclusive subject pairs ----
+  const EXCLUSIVE_PAIRS = [
+    ['Mathematics', 'Mathematical Literacy']
+  ];
+
+  function isExclusiveConflict(candidate, selectedSubjects, currentIdx) {
+    if (!candidate) return false;
+    for (const [a, b] of EXCLUSIVE_PAIRS) {
+      let partner = null;
+      if (candidate === a) partner = b;
+      if (candidate === b) partner = a;
+      if (!partner) continue;
+      const conflict = selectedSubjects.some((s, i) =>
+        i !== currentIdx && s.subject === partner
+      );
+      if (conflict) return partner;
+    }
+    return false;
+  }
+
+  // ---- constants ----
+  const SUBJECTS = [];
+  const UNIVERSITIES = [];
+  const QUALIFICATIONS = [];
+
+  // ---- state ----
+  let ucmStep = 0;
+  const totalSteps = 4;
+  let ucmUni = '';
+  let ucmQual = '';
+  let ucmSubjects = [];
+  let institutionId;
+  let qualifictionId;
+
+  async function getInstitutions(endpoint) {
+    try {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" }
+      });
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      return [];
+    }
+  }
+
+  async function getSubjects(endpoint) {
+    try {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" }
+      });
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      return [];
+    }
+  }
+
+  async function getQualifications(endpoint) {
+    try {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" }
+      });
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      return [];
+    }
+  }
+
+  async function calculateAps(endpoint, data) {
+    try {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ front_data: data })
+      });
+      const data_ = await response.json();
+      return data_;
+    } catch (error) {
+      return [];
+    }
+  }
+
+  async function getInstitutionData() {
+    UNIVERSITIES.length = 0;
+    const data = await getInstitutions(`/eligibility/list`);
+    if (!data.data || data.error) return data?.error;
+    else {
+      for (let i = 0; i < data.data.length; i++) {
+        UNIVERSITIES.push(data.data[i]);
+      }
+      return "";
+    }
+  }
+
+  async function getQualificationData(identifier) {
+    QUALIFICATIONS.length = 0;
+    const data = await getQualifications(`/eligibility/qualifications?identifier=${encodeURIComponent(identifier)}`);
+    if (!data.data || data.error) return data?.error;
+    else {
+      for (let i = 0; i < data.data.length; i++) {
+        QUALIFICATIONS.push(data.data[i]);
+      }
+      return "";
+    }
+  }
+
+  async function getSubjectData() {
+    SUBJECTS.length = 0;
+    const data = await getSubjects(`/eligibility/subjects`);
+    if (!data.data || data.error) return data?.error;
+    else {
+      for (let i = 0; i < data.data.length; i++) {
+        SUBJECTS.push(data.data[i]);
+      }
+      return "";
+    }
+  }
+
+  const stepPanel = document.getElementById('ucmStepPanel');
+  const prevBtn = document.getElementById('ucmPrevBtn');
+  const nextBtn = document.getElementById('ucmNextBtn');
+  const stepDisplay = document.getElementById('ucmStepDisplay');
+  const stepNameDisplay = document.getElementById('ucmStepNameDisplay');
+  const resultTitle = document.getElementById('ucmResultTitle');
+  const resultDetail = document.getElementById('ucmResultDetail');
+  const resultPanel = document.getElementById('ucmResultPanel');
+
+  async function renderUCMStep() {
+    const stepNames = ['Institution', 'Qualification', 'Subjects', 'Review & Check'];
+    stepDisplay.textContent = `Step ${ucmStep+1} / ${totalSteps}`;
+    stepNameDisplay.textContent = stepNames[ucmStep];
+    const Indata = await getInstitutionData();
+    let html = '';
+
+    if (ucmStep === 0) {
+      html = `
+        <div class="step-title"><span class="badge-step">1</span> Select your University</div>
+        <div class="field-group">
+          <div class="field-row">
+            <label for="ucmUniSelect">University</label>
+            <select id="ucmUniSelect" required>
+              <option value="">-- please choose --</option>
+              ${UNIVERSITIES.map(u => `<option value="${u?.name}" ${ucmUni === u?.name ? 'selected' : ''}>${u?.name}</option>`).join('')}
+            </select>
+          </div>
+          <div id="ucmUniError" class="error-msg"></div>
+        </div>
+      `;
+      if (Indata.length > 0) document.getElementById('ucmUniError').textContent = Indata;
+    } else if (ucmStep === 1) {
+      institutionId = UNIVERSITIES[UNIVERSITIES.findIndex(uni => uni?.name === document.getElementById('ucmUniSelect').value)].id;
+      const Qudata = await getQualificationData(institutionId);
+      html = `
+        <div class="step-title"><span class="badge-step">2</span> Choose your Qualification</div>
+        <div class="field-group">
+          <div class="field-row">
+            <label for="ucmQualSelect">Qualification</label>
+            <select id="ucmQualSelect" required>
+              <option value="">-- please choose --</option>
+              ${QUALIFICATIONS.map(q => `<option value="${q?.name}" ${ucmQual === q?.name ? 'selected' : ''}>${q?.name}</option>`).join('')}
+            </select>
+          </div>
+          <div id="ucmQualError" class="error-msg"></div>
+        </div>
+      `;
+      if (Qudata.length > 0) document.getElementById('ucmQualError').textContent = Qudata;
+    } else if (ucmStep === 2) {
+      qualifictionId = QUALIFICATIONS[QUALIFICATIONS.findIndex(uni => uni.name === ucmQual)].id;
+      const Subdata = await getSubjectData();
+      if (ucmSubjects.length === 0) {
+        ucmSubjects = Array(5).fill().map(() => ({ subject: '', mark: '' }));
+      }
+      let subjHtml = `
+        <div class="step-title"><span class="badge-step">3</span> Enter 5–10 unique subjects</div>
+        <div class="field-group" id="ucmSubjectContainer">
+      `;
+      const usedSubjects = ucmSubjects.map(e => e.subject).filter(Boolean);
+      ucmSubjects.forEach((entry, idx) => {
+        const currentVal = entry.subject || '';
+        const markVal = entry.mark !== undefined && entry.mark !== '' ? entry.mark : '';
+
+        const opts = SUBJECTS.map(s => {
+          const name = s?.name;
+
+          // 1) Block exact duplicates
+          const isDuplicate = usedSubjects.includes(name) && name !== currentVal;
+
+          // 2) Block mutually exclusive partner
+          const conflictPartner = isExclusiveConflict(name, ucmSubjects, idx);
+          const isExclusive = conflictPartner && name !== currentVal;
+
+          const disabled = (isDuplicate || isExclusive) ? 'disabled' : '';
+          const selected = name === currentVal ? 'selected' : '';
+
+          const title = isExclusive
+            ? ` title="Cannot be combined with ${conflictPartner}"`
+            : (isDuplicate ? ' title="Already selected"' : '');
+
+          return `<option value="${name}" ${selected} ${disabled}${title}>${name}</option>`;
+        }).join('');
+
+        subjHtml += `
+          <div class="subject-entry" data-index="${idx}">
+            <span class="idx">#${idx+1}</span>
+            <select class="ucm-subject-select" data-idx="${idx}" required>
+              <option value="">-- select --</option>
+              ${opts}
+            </select>
+            <input type="number" class="ucm-subject-mark" data-idx="${idx}"
+                   placeholder="0-100" min="0" max="100"
+                   value="${markVal}" required>
+          </div>
+        `;
+      });
+
+      subjHtml += `
+        </div>
+        <div class="subject-actions">
+          <button id="ucmAddSubjectBtn">+ Add subject</button>
+          <button id="ucmRemoveSubjectBtn">− Remove last</button>
+          <span class="text-muted" id="ucmSubjectCounter">${ucmSubjects.length} / 10</span>
+        </div>
+        <div id="ucmSubjectError" class="error-msg"></div>
+      `;
+      html = subjHtml;
+      if (Subdata.length > 0) document.getElementById('ucmSubjectError').textContent = Subdata;
+    } else if (ucmStep === 3) {
+      const subjList = ucmSubjects.filter(e => e.subject && e.mark !== '' && !isNaN(e.mark));
+      html = `
+        <div class="step-title"><span class="badge-step">4</span> Review & check eligibility</div>
+        <div class="review-card">
+          <p><strong>University:</strong> ${esc(ucmUni || 'Not set')}</p>
+          <p><strong>Qualification:</strong> ${esc(ucmQual || 'Not set')}</p>
+          <p><strong>Subjects (${subjList.length}):</strong> ${subjList.length ? subjList.map(e => esc(e.subject) + ' ('+e.mark+'%)').join(' · ') : 'None entered'}</p>
+          <p style="margin-top:0.6rem;font-size:0.85rem;color:#4b5a74;">Click <strong>"Check Eligibility"</strong> below to get your result.</p>
+        </div>
+        <div style="margin-top:1.2rem;">
+          <button class="btn btn-primary" id="ucmCheckEligibilityBtn" style="width:100%;justify-content:center;">🔍 Check Eligibility</button>
+        </div>
+      `;
+    }
+
+    stepPanel.innerHTML = html;
+    attachStepEvents();
+    updateNavButtons();
+  }
+
+  function attachStepEvents() {
+    if (ucmStep === 0) {
+      const sel = document.getElementById('ucmUniSelect');
+      if (sel) {
+        if (ucmUni) sel.value = ucmUni;
+        sel.addEventListener('change', function() {
+          ucmUni = this.value;
+          document.getElementById('ucmUniError').textContent = '';
+        });
+      }
+    } else if (ucmStep === 1) {
+      const sel = document.getElementById('ucmQualSelect');
+      if (sel) {
+        if (ucmQual) sel.value = ucmQual;
+        sel.addEventListener('change', function() {
+          ucmQual = this.value;
+          document.getElementById('ucmQualError').textContent = '';
+        });
+      }
+    } else if (ucmStep === 2) {
+      const addBtn = document.getElementById('ucmAddSubjectBtn');
+      if (addBtn) {
+        addBtn.addEventListener('click', function() {
+          if (ucmSubjects.length < 10) {
+            ucmSubjects.push({ subject: '', mark: '' });
+            renderUCMStep();
+          }
+        });
+      }
+      const removeBtn = document.getElementById('ucmRemoveSubjectBtn');
+      if (removeBtn) {
+        removeBtn.addEventListener('click', function() {
+          if (ucmSubjects.length > 1) {
+            ucmSubjects.pop();
+            renderUCMStep();
+          }
+        });
+      }
+      const selects = document.querySelectorAll('.ucm-subject-select');
+      const marks = document.querySelectorAll('.ucm-subject-mark');
+
+      selects.forEach((sel, idx) => {
+        sel.addEventListener('change', function() {
+          const selected = this.value;
+
+          // 1) Exact duplicate check
+          const duplicate = ucmSubjects.some(
+            (s, i) => i !== idx && s.subject === selected && selected !== ''
+          );
+          if (duplicate) {
+            document.getElementById('ucmSubjectError').textContent =
+              '⚠️ This subject is already selected.';
+            this.value = ucmSubjects[idx]?.subject || '';
+            return;
+          }
+
+          // 2) Mutually exclusive check
+          const conflict = isExclusiveConflict(selected, ucmSubjects, idx);
+          if (conflict) {
+            document.getElementById('ucmSubjectError').textContent =
+              `⚠️ You cannot select both Mathematics and Mathematical Literacy. Please choose one.`;
+            this.value = ucmSubjects[idx]?.subject || '';
+            return;
+          }
+
+          if (ucmSubjects[idx]) ucmSubjects[idx].subject = selected;
+          document.getElementById('ucmSubjectError').textContent = '';
+          renderUCMStep();
+        });
+      });
+
+      marks.forEach((inp, idx) => {
+        inp.addEventListener('input', function() {
+          const val = parseFloat(this.value);
+          if (!isNaN(val) && val >= 0 && val <= 100) {
+            if (ucmSubjects[idx]) ucmSubjects[idx].mark = val;
+          } else {
+            if (ucmSubjects[idx]) ucmSubjects[idx].mark = this.value || '';
+          }
+          document.getElementById('ucmSubjectError').textContent = '';
+        });
+      });
+
+      const counter = document.getElementById('ucmSubjectCounter');
+      if (counter) counter.textContent = `${ucmSubjects.length} / 10`;
+      const rBtn = document.getElementById('ucmRemoveSubjectBtn');
+      if (rBtn) rBtn.disabled = ucmSubjects.length <= 1;
+      const aBtn = document.getElementById('ucmAddSubjectBtn');
+      if (aBtn) aBtn.disabled = ucmSubjects.length >= 10;
+    } else if (ucmStep === 3) {
+      const checkBtn = document.getElementById('ucmCheckEligibilityBtn');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', performCheck);
+      }
+    }
+  }
+
+  function updateNavButtons() {
+    prevBtn.disabled = ucmStep === 0;
+    nextBtn.textContent = ucmStep === totalSteps - 1 ? '✓ Finish' : 'Next →';
+  }
+
+  function goNext() {
+    if (ucmStep === 0) {
+      const sel = document.getElementById('ucmUniSelect');
+      if (sel) ucmUni = sel.value;
+      if (!ucmUni) {
+        document.getElementById('ucmUniError').textContent = '⚠️ Please select a university.';
+        return;
+      }
+      document.getElementById('ucmUniError').textContent = '';
+    } else if (ucmStep === 1) {
+      const sel = document.getElementById('ucmQualSelect');
+      if (sel) ucmQual = sel.value;
+      if (!ucmQual) {
+        document.getElementById('ucmQualError').textContent = '⚠️ Please select a qualification.';
+        return;
+      }
+      document.getElementById('ucmQualError').textContent = '';
+    } else if (ucmStep === 2) {
+      const selects = document.querySelectorAll('.ucm-subject-select');
+      const marks = document.querySelectorAll('.ucm-subject-mark');
+      let valid = true;
+      let errMsg = '';
+      const names = [];
+      selects.forEach((sel, idx) => {
+        const subj = sel.value;
+        const mark = parseFloat(marks[idx]?.value);
+        if (!subj) { valid = false; errMsg = 'All subjects must be selected.'; return; }
+        if (isNaN(mark) || mark < 0 || mark > 100) {
+          valid = false;
+          errMsg = 'Each subject must have a mark between 0 and 100.';
+          return;
+        }
+        if (names.includes(subj)) {
+          valid = false;
+          errMsg = 'Subjects must be unique.';
+          return;
+        }
+        names.push(subj);
+        if (ucmSubjects[idx]) { ucmSubjects[idx].subject = subj; ucmSubjects[idx].mark = mark; }
+      });
+
+      // Mutually exclusive check
+      for (const [a, b] of EXCLUSIVE_PAIRS) {
+        if (names.includes(a) && names.includes(b)) {
+          valid = false;
+          errMsg = `You cannot select both ${a} and ${b}. Please choose one.`;
+          break;
+        }
+      }
+
+      if (selects.length < 5) { valid = false; errMsg = 'You need at least 5 subjects.'; }
+      if (!valid) {
+        document.getElementById('ucmSubjectError').textContent = '⚠️ ' + errMsg;
+        return;
+      }
+      const entries = [];
+      selects.forEach((sel, idx) => {
+        entries.push({ subject: sel.value, mark: parseFloat(marks[idx].value) });
+      });
+      ucmSubjects = entries;
+    } else if (ucmStep === 3) {
+      // Final step — "Finish" should run the eligibility check
+      performCheck();
+      return;
+    }
+
+    if (ucmStep < totalSteps - 1) {
+      ucmStep++;
+      renderUCMStep();
+    }
+  }
+
+  function goPrev() {
+    if (ucmStep > 0) { ucmStep--; renderUCMStep(); }
+  }
+
+  async function performCheck() {
+    const uni = ucmUni;
+    const qual = ucmQual;
+    const subjects = ucmSubjects.filter(e => e.subject && !isNaN(e.mark) && e.mark >= 0 && e.mark <= 100);
+
+    // Hide previous other-quals list before every check
+    const otherWrap = document.getElementById('ucmOtherQualsWrap');
+    const otherList = document.getElementById('ucmOtherQualsList');
+    if (otherWrap) otherWrap.style.display = 'none';
+    if (otherList) otherList.innerHTML = '';
+
+    if (!uni || !qual) {
+      resultPanel.className = 'result-box red';
+      resultTitle.innerHTML = `<span class="red">⛔ Missing information</span>`;
+      resultDetail.textContent = 'Please ensure you have selected both university and qualification.';
+      return;
+    }
+    if (subjects.length < 5) {
+      resultPanel.className = 'result-box red';
+      resultTitle.innerHTML = `<span class="red">⛔ Not enough subjects</span>`;
+      resultDetail.textContent = `You need at least 5 valid subjects (you have ${subjects.length}).`;
+      return;
+    }
+
+    // Final local safety check for Maths / Maths Lit before hitting backend
+    const finalNames = subjects.map(s => s.subject);
+    for (const [a, b] of EXCLUSIVE_PAIRS) {
+      if (finalNames.includes(a) && finalNames.includes(b)) {
+        resultPanel.className = 'result-box red';
+        resultTitle.innerHTML = `<span class="red">⛔ Conflicting subjects</span>`;
+        resultDetail.textContent = `You cannot select both ${a} and ${b}. Please choose one.`;
+        return;
+      }
+    }
+
+    const front_data = {
+      institutionId: institutionId,
+      qualifictionId: qualifictionId,
+      subjects: subjects
+    };
+
+    const aps_data = await calculateAps('/eligibility', front_data);
+
+    if (aps_data && aps_data.error && String(aps_data.error).length > 0) {
+      resultPanel.className = 'result-box red';
+      resultTitle.innerHTML = `<span class="red">Error</span>`;
+      resultDetail.textContent = String(aps_data.error);
+      return;
+    }
+
+    const eligible = aps_data?.data?.eligibility;
+    const avg = aps_data?.data?.average;
+
+    resultPanel.className = eligible ? 'result-box green' : 'result-box red';
+    const emoji = eligible ? '' : '';
+    const titleText = eligible ? 'You qualify!' : 'You do not currently meet the requirements.';
+    resultTitle.innerHTML = `<span class="${eligible ? 'green' : 'red'}">${emoji} ${titleText}</span>`;
+
+    let details = '';
+    if (aps_data?.data?.requirements) details += aps_data.data.requirements;
+    if (aps_data?.data?.reasons)     details += aps_data.data.reasons;
+    details += ` · Institution: ${uni} · Qualification: ${qual}`;
+    details += ` · ${eligible ? 'All requirements met.' : 'Please review the requirements above.'}`;
+    resultDetail.textContent = details;
+
+    //Mock data
+    if (!aps_data.data) aps_data.data = {};
+    if (!Array.isArray(aps_data.data.other_qualifications)) {
+      aps_data.data.other_qualifications = [
+        {
+          qualification_id: "mock-1",
+          name: "Bachelor of Commerce (BCom) in Accounting",
+          faculty: "Commerce",
+          minimum_aps: 30,
+          eligible: true
+        },
+        {
+          qualification_id: "mock-2",
+          name: "Bachelor of Commerce (BCom) in Economics",
+          faculty: "Commerce",
+          minimum_aps: 28,
+          eligible: true
+        },
+        {
+          qualification_id: "mock-3",
+          name: "Bachelor of Commerce (BCom) in Marketing",
+          faculty: "Commerce",
+          minimum_aps: 26,
+          eligible: true
+        }
+      ];
+    }
+
+    //END of mock data
+
+
+    //Show  other qualifications
+    const others = Array.isArray(aps_data?.data?.other_qualifications)
+      ? aps_data.data.other_qualifications
+      : [];
+
+    if (others.length > 0 && otherWrap && otherList) {
+      otherList.innerHTML = others.map(q => `
+        <div style="
+          display:flex; justify-content:space-between; align-items:center;
+          background:#ffffff; border:1px solid #dbe7f6; border-radius:14px;
+          padding:10px 14px; font-size:0.85rem;
+        ">
+          <div style="display:flex; flex-direction:column; gap:2px;">
+            <span style="font-weight:600; color:#0b1e3a;">${esc(q.name)}</span>
+            ${q.faculty ? `<span style="font-size:0.75rem; color:#64748b;">${esc(q.faculty)}</span>` : ''}
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px;">
+            ${typeof q.minimum_aps === 'number'
+              ? `<span style="font-size:0.72rem; color:#475569;">Min APS: ${q.minimum_aps}</span>`
+              : ''}
+            <span style="
+              font-size:0.72rem; font-weight:700;
+              color:${q.eligible ? '#0d7c4a' : '#bd2c2c'};
+            ">${q.eligible ? 'Eligible' : 'Not eligible'}</span>
+          </div>
+        </div>
+      `).join('');
+      otherWrap.style.display = 'block';
+    }
+  }
+
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function openUCM() {
+    ucmStep = 0;
+    if (!ucmUni && !ucmQual) {
+      ucmUni = '';
+      ucmQual = '';
+      ucmSubjects = Array(5).fill().map(() => ({ subject: '', mark: '' }));
+    }
+    const modal = document.getElementById('ucm_modal');
+    modal.classList.add('show');
+    renderUCMStep();
+
+    // Reset result panel
+    resultPanel.className = 'result-box';
+    resultTitle.innerHTML = '📋 Eligibility';
+    resultDetail.textContent = 'Complete all steps, then click "Check Eligibility" on the final step.';
+
+    // Reset other-qualifications display
+    const otherWrap = document.getElementById('ucmOtherQualsWrap');
+    const otherList = document.getElementById('ucmOtherQualsList');
+    if (otherWrap) otherWrap.style.display = 'none';
+    if (otherList) otherList.innerHTML = '';
+  }
+
+  function closeUCM() {
+    document.getElementById('ucm_modal').classList.remove('show');
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const openBtn = document.getElementById('ucm_open_btn_index');
+    if (openBtn) {
+      openBtn.addEventListener('click', openUCM);
+    }
+    document.getElementById('ucm_close_btn').addEventListener('click', closeUCM);
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+
+    const modal = document.getElementById('ucm_modal');
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeUCM();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('show')) closeUCM();
+    });
+  });
+
+  window.openUCM = openUCM;
+  window.closeUCM = closeUCM;
+  window.renderUCMStep = renderUCMStep;
+})();
+</script>
+
+<!-- End of Eligibility Checker -->
+
+
+
 
 <!-- NEWS & ANNOUNCEMENTS -->
 <section class="news-section">
@@ -404,7 +2316,7 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
       </div>
     </div>
     <div class="footer-col"><h4>Platform</h4><ul><li><a href="account/login-signup.html">My Account</a></li><li><a href="account/plans.html">Pricing</a></li><li><a href="pages/FAQ.html">FAQ</a></li><li><a href="affiliate/affiliate-public.html">Become A Partner</a></li></ul></div>
-    <div class="footer-col"><h4>Legal</h4><ul><li><a href="pages/privacy.html">Privacy Policy</a></li><li><a href="pages/disclaimer.html">Disclaimer</a></li><li><a href="pages/about.html">About Us</a></li><li><a href="pages/termsOfService.html">Terms Of Service</a></li></ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul><li><a href="pages/Prospectus.html">Prospectuses</a></li><li><a href="pages/Bursaries.html">Bursaries</a></li><li><a href="pages/StudyAbroad.html">Study Abroad</a></li><li><a href="pages/tipsAndTutorials.html">Study Tips</a></li><li><a href="pages/howToApply.html">How to Apply</a></li>  <li><a href="pages/accommodation.html">Accommodation</a></li></ul></div>
     <div class="footer-col">
       <h4>Stay Updated</h4>
       <p style="font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:12px;">Get deadlines and bursary alerts to your inbox.</p>
@@ -416,47 +2328,14 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   </div>
   <div class="footer-bottom">
     <span>&copy; 2026 QueryCrest. All rights reserved.</span>
-    <span><a href="pages/privacy.html">Privacy</a>&nbsp;&nbsp;<a href="pages/disclaimer.html">Disclaimer</a></span>
+    <span><a href="pages/privacy.html">Privacy</a>&nbsp;&nbsp;<a href="pages/disclaimer.html">Disclaimer</a>&nbsp;&nbsp;<a href="pages/termsOfService.html">Terms Of Service</a></span>
   </div>
 </footer>
 
 <a href="https://wa.me/27692483470?text=Hi%20QueryCrest%20%F0%9F%91%8B" target="_blank" style="position:fixed;right:20px;bottom:90px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.22);z-index:99;transition:transform .2s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:26px;height:26px;"></a>
-<a href="#" class="back-to-top" id="backToTop">&#8593;</a>
-<!-- Feddback widget-->
-<div class="feedback-widget" id="feedbackWidget">
-<!-- on submit message-->
- <div class="toast-message" id="toastMsg">
-  <i class="">Thanks for your feedback!</i>
- </div>
 
- <!--feedback card-->
- <div class="feedback-card" id="feedbackCard">
-  <h3>
-    <i class="ph ph-chat-teardrop-dots">Feedback</i>
+<!--<a href="#" class="back-to-top" id="backToTop">&#8593;</a>-->
 
-  </h3>
-  <div class="sub">How was your experience?</div>
-  <!--inputs-->
-
-  <form>
-  <textarea name="feedbackText" id="feedbackText" required  placeholder="Tell us about your experience (required)" ></textarea>
-  <label for="fbName">Full Name:</label>
-  <input type="text" id="fbName" name="fbName">
-  <label for="fbEmail">Email:</label>
-  <input type="fbEmail" id="fbEmail" name="fbEmail">
-
-  </form>
- <div class="card-actions">
-  <button class="cancel-btn" id="cancelFeedbackBtn"><i class="ph ph-x"></i> Cancel</button>
-  <button class="send-btn" id="sendFeedbackBtn"><i class="ph ph-paper-plane-tilt"></i> Send</button>
-</div>
-
-</div>
-  <button class="widget-toggle" id="widgetToggleBtn">
-    <i class="ph ph-chat-teardrop"></i>
-  </button>
-
-</div>
 <div id="subscribe-modal"><div id="subscribe-modal-content" style="position:relative;"></div></div>
 
 <div id="qc-cookie-overlay" class="qc-overlay">
@@ -464,10 +2343,10 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     <div class="qc-header"><h2>Your privacy matters</h2><p>We use a small number of essential and third-party services to operate QueryCrest.</p></div>
     <div class="qc-body">
       <p>QueryCrest uses cookies and similar technologies to ensure secure login, display trusted reviews, and support advertising that keeps the platform running.</p>
-      <details><summary>Essential &amp; Functional</summary><p>Required for the website to function &mdash; includes Supabase authentication and session storage.</p></details>
+      <details><summary>Essential &amp; Functional</summary><p>These technologies are required for core features such as secure login, account access and maintaining your session.</p></details>
       <details><summary>Advertising (Google AdSense)</summary><p>Google may use cookies to show relevant advertising and measure ad performance.</p></details>
       <details><summary>Trust &amp; Reviews (Trustpilot)</summary><p>Trustpilot widgets may set cookies to display verified reviews.</p></details>
-      <p class="qc-footer-text">By continuing, you agree to our <a href="pages/privacy.html">Privacy Policy</a>.</p>
+      <p class="qc-footer-text">By continuing, you agree to our <a href="pages/privacy.html">Privacy Policy</a> & <a href="pages/termsOfService.html">terms of service</a>.</p>
     </div>
     <div class="qc-actions"><button id="qc-accept-btn">Accept &amp; Continue</button></div>
   </div>
@@ -479,7 +2358,6 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 </div>
 
 <script src="js/cookie.js"></script>
-<script src="js/feedback.js"></script>
 <script>
 (function(){
   /* NAV */
@@ -491,10 +2369,10 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   document.addEventListener("click",function(e){if(nav.classList.contains("show")&&!nav.contains(e.target)&&!hb.contains(e.target))closeNav();});
   nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeNav);});
 
-  /* Back to top */
+  /* Back to top 
   var btt=document.getElementById("backToTop");
   window.addEventListener("scroll",function(){btt.classList.toggle("visible",window.pageYOffset>300);});
-  btt.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});});
+  btt.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});});*/
 
   /* Marquee */
   (async function(){
@@ -650,7 +2528,9 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 
 
 
- 
+
+
+
 
 
 
@@ -666,9 +2546,15 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   align-items: center;
   justify-content: center;
   padding: 16px;
+  overflow: hidden;
 }
 #preApplyModal.open { display: flex; animation: paFadeIn .2s ease; }
 @keyframes paFadeIn { from { opacity:0 } to { opacity:1 } }
+
+body.pa-modal-open {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
 
 /* Card */
 .pa-card {
@@ -676,7 +2562,7 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   border-radius: 20px;
   width: 100%;
   max-width: 640px;
-  max-height: 92vh;
+  max-height: calc(100vh - 32px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -706,12 +2592,6 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   font-weight: 700;
   color: #0f172a;
   margin: 0 0 2px;
-  font-family: 'Poppins', sans-serif;
-}
-.pa-hdr p {
-  font-size: .78rem;
-  color: #64748b;
-  margin: 0;
   font-family: 'Poppins', sans-serif;
 }
 .pa-close {
@@ -764,10 +2644,17 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   background: linear-gradient(90deg, #1e40af, #2563eb);
   border-radius: 99px;
   transition: width .35s ease;
+  width: 0%;
 }
 
 /* Body */
-.pa-body { flex: 1; overflow-y: auto; padding: 22px 24px; }
+.pa-body { 
+  flex: 1; 
+  overflow-y: auto; 
+  padding: 22px 24px;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
 .pa-step { display: none; }
 .pa-step.on { display: block; }
 .pa-sh {
@@ -799,27 +2686,33 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   transition: border-color .18s, box-shadow .18s;
   box-sizing: border-box;
 }
-.pa-uni-trigger.has-val { color: #0f172a; font-weight: 600; }
+.pa-uni-trigger.has-val { color: #0f172a; font-weight: 600; border-color: #2563eb; background: #eff6ff; }
 .pa-uni-trigger.bad     { border-color: #dc2626; background: #fff5f5; }
 .pa-uni-trigger:focus,
 .pa-uni-trigger.open    { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.1); outline: none; }
 .pa-uni-trigger svg { flex-shrink: 0; transition: transform .2s; }
 .pa-uni-trigger.open svg { transform: rotate(180deg); }
 
-/* The panel is now rendered outside the modal (appended to <body>) and
-   positioned with fixed coordinates that track the trigger's location,
-   so it is never clipped by the modal's scroll/overflow container. */
+/* Floating dropdown panel */
 .pa-uni-panel {
   display: none;
   position: fixed;
   background: #fff;
   border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: 0 16px 40px rgba(0,0,0,.14);
   z-index: 5000;
   overflow: hidden;
+  font-family: 'Poppins', sans-serif;
 }
-.pa-uni-panel.open { display: block; }
+.pa-uni-panel.open { 
+  display: block; 
+  animation: paDropdownIn .18s ease;
+}
+@keyframes paDropdownIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .pa-uni-search-wrap {
   padding: 10px;
   border-bottom: 1px solid #e2e8f0;
@@ -858,6 +2751,17 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 .pa-uni-opt:hover { background: #eff6ff; color: #1d4ed8; }
 .pa-uni-opt.sel   { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
 .pa-uni-opt.hid   { display: none; }
+
+/* Empty state */
+.pa-uni-empty {
+  padding: 14px;
+  font-size: .8rem;
+  color: #64748b;
+  text-align: center;
+  display: none;
+  font-family: 'Poppins', sans-serif;
+}
+.pa-uni-empty.on { display: block; }
 
 /* Form fields */
 .pa-f { margin-bottom: 14px; }
@@ -900,6 +2804,117 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   margin-top: 4px; font-weight: 500; font-family: 'Poppins', sans-serif;
 }
 .pa-err.on { display: flex; }
+
+/* Alert boxes for bursary */
+.pa-alert {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-family: 'Poppins', sans-serif;
+}
+.pa-alert.info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+.pa-alert.warn {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+.pa-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  color: #2563eb;
+}
+.pa-alert.warn svg { color: #d97706; }
+.pa-alert h4 {
+  font-size: .85rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0 0 4px;
+}
+.pa-alert.warn h4 { color: #92400e; }
+.pa-alert p {
+  font-size: .8rem;
+  color: #374151;
+  margin: 0;
+  line-height: 1.5;
+}
+.pa-alert ul {
+  margin: 8px 0 6px;
+  padding-left: 18px;
+}
+.pa-alert li {
+  font-size: .78rem;
+  color: #374151;
+  line-height: 1.5;
+}
+.pa-alert a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pa-alert a:hover { text-decoration: underline; }
+
+/* Promo code link */
+.pa-promo-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #2563eb;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: 'Poppins', sans-serif;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.pa-promo-link:hover { color: #1d4ed8; }
+
+/* Promo code input */
+.pa-promo-input-wrap {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pa-promo-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-family: 'Poppins', sans-serif;
+  color: #0f172a;
+  outline: none;
+  transition: border-color .18s;
+}
+.pa-promo-input:focus { border-color: #2563eb; }
+.pa-promo-apply-btn {
+  padding: 10px 16px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: background .15s;
+}
+.pa-promo-apply-btn:hover { background: #1d4ed8; }
+
+/* Application fee */
+.pa-fee {
+  margin-top: 10px;
+  font-size: .82rem;
+  color: #64748b;
+  font-family: 'Poppins', sans-serif;
+}
+.pa-fee strong { color: #0f172a; }
 
 /* Redirect message step */
 .pa-redirect-msg {
@@ -946,8 +2961,10 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 .pa-ftr {
   padding: 14px 24px;
   border-top: 1px solid #e2e8f0;
-  display: flex; gap: 10px; flex-shrink: 0;
+  display: none;
+  gap: 10px; flex-shrink: 0;
 }
+.pa-ftr.show { display: flex; }
 .pa-btn {
   flex: 1; padding: 12px; border-radius: 9px;
   font-family: 'Poppins', sans-serif;
@@ -981,59 +2998,6 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 .pa-type-arrow   { margin-left: auto; color: #94a3b8; flex-shrink: 0; }
 .pa-type-card.selected { border-color: #2563eb; background: #eff6ff; }
 .pa-type-card.selected .pa-type-icon { background: #2563eb; color: #fff; }
-.pa-type-card.bad { border-color: #ef4444; }
-.pa-skip-link {
-  display: block; margin: 14px auto 0; background: none; border: none;
-  color: #2563eb; font-size: .82rem; font-weight: 600; cursor: pointer;
-  text-decoration: underline; font-family: 'Poppins', sans-serif; padding: 4px;
-}
-.pa-skip-link:hover { color: #1d4ed8; }
-
-/* Privacy consent (Bursary) */
-.pa-privacy-box {
-  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
-  padding: 14px 16px; max-height: 170px; overflow-y: auto;
-  font-size: .79rem; color: #475569; line-height: 1.65; margin-bottom: 16px;
-  font-family: 'Poppins', sans-serif;
-}
-.pa-privacy-box p { margin-bottom: 8px; }
-.pa-privacy-box p:last-child { margin-bottom: 0; }
-.pa-consent {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 9px;
-  cursor: pointer; transition: border-color .15s, background .15s;
-}
-.pa-consent:hover { border-color: #2563eb; background: #eff6ff; }
-.pa-consent.bad   { border-color: #dc2626; background: #fff5f5; }
-.pa-consent input[type=checkbox] { margin-top: 2px; accent-color: #2563eb; width: 16px; height: 16px; flex-shrink: 0; }
-.pa-consent span  { font-size: .84rem; color: #374151; line-height: 1.55; }
-.pa-consent a     { color: #2563eb; font-weight: 600; text-decoration: none; }
-.pa-consent a:hover { text-decoration: underline; }
-
-/* Bursary: how-to-apply / required documents */
-.pa-howto-steps { counter-reset: pahow; display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; list-style: none; }
-.pa-howto-steps li {
-  counter-increment: pahow; position: relative;
-  padding: 10px 14px 10px 42px; background: #eff6ff; border-radius: 9px;
-  font-size: .84rem; color: #1e3a8a; font-family: 'Poppins', sans-serif; line-height: 1.5;
-}
-.pa-howto-steps li::before {
-  content: counter(pahow); position: absolute; left: 12px; top: 12px;
-  width: 20px; height: 20px; background: #2563eb; color: #fff; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 800;
-}
-.pa-docs-sub { font-size: .82rem; font-weight: 700; color: #0f172a; margin: 4px 0 10px; font-family: 'Poppins', sans-serif; }
-.pa-docs-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 4px; }
-.pa-docs-list li {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 11px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px;
-  font-size: .84rem; color: #374151; font-family: 'Poppins', sans-serif; line-height: 1.5;
-}
-.pa-docs-check {
-  width: 19px; height: 19px; border-radius: 50%; background: #dcfce7; color: #16a34a;
-  display: flex; align-items: center; justify-content: center;
-  font-size: .68rem; font-weight: 800; flex-shrink: 0; margin-top: 1px;
-}
 
 @media (max-width:600px) {
   .pa-g2 { grid-template-columns: 1fr; }
@@ -1052,13 +3016,12 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     <div class="pa-hdr">
       <div class="pa-hdr-row">
         <div>
-          <h2 id="paTitle">Start Your Application</h2>
-          <p>Free to start — your details are saved as you go</p>
+          <h2 id="paTitle">What would you like to apply for?</h2>
         </div>
         <button class="pa-close" onclick="closePreApply()" aria-label="Close">&times;</button>
       </div>
 
-      <!-- University chip — shown once a university is selected -->
+      <!-- University chip -->
       <div class="pa-chip" id="paChip">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -1068,12 +3031,12 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
         <span id="paChipName"></span>
       </div>
 
-      <!-- Progress -->
-      <div class="pa-prog-labels">
-        <span id="paPT">Step 1 of 3 — Institution</span>
+      <!-- Progress bar -->
+      <div class="pa-prog-labels" id="paProgLabels" style="display:none;">
+        <span id="paPT">Step 1 of 3 — INSTITUTION</span>
         <span class="pct" id="paPP">33%</span>
       </div>
-      <div class="pa-prog-track">
+      <div class="pa-prog-track" id="paProgTrack" style="display:none;">
         <div class="pa-prog-fill" id="paPF" style="width:33%"></div>
       </div>
     </div>
@@ -1081,28 +3044,16 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     <!-- Body -->
     <div class="pa-body" id="paBody">
 
-      <!-- ── Step 0: Application type ── -->
+      <!-- Step 0: Application type -->
       <div class="pa-step on" id="paS0">
-        <p class="pa-sh">What would you like to apply for?</p>
-        <p class="pa-ss">Choose an option below to get started — you can always come back and apply for something else later.</p>
         <div class="pa-type-grid">
           <button type="button" class="pa-type-card" onclick="paChooseType('uni')">
             <div class="pa-type-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             </div>
             <div class="pa-type-text">
-              <h4>University</h4>
-              <p>Apply to one of South Africa's public universities.</p>
-            </div>
-            <svg class="pa-type-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-          <button type="button" class="pa-type-card" onclick="paChooseType('tvet')">
-            <div class="pa-type-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 20h8"/></svg>
-            </div>
-            <div class="pa-type-text">
-              <h4>TVET College</h4>
-              <p>Apply to a public TVET college for NCV or NATED courses.</p>
+              <h4>University / College</h4>
+              <p>Apply to an institution's programs</p>
             </div>
             <svg class="pa-type-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
           </button>
@@ -1119,41 +3070,17 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
         </div>
       </div>
 
-      <!-- ── Step: Bursary — Choose which bursary to apply for (external redirect) ── -->
-      <div class="pa-step" id="paSC">
-        <p class="pa-sh">Which bursary would you like to apply for?</p>
-        <p class="pa-ss">Select a bursary below — we'll open its official application page in a new tab so you can apply directly, and keep helping you track it here.</p>
-
-        <div class="pa-f">
-          <label class="pa-lbl" id="paBursaryLbl">Bursary <span class="pa-req">*</span></label>
-          <div class="pa-uni-wrap" id="paBursaryWrap">
-            <button type="button" class="pa-uni-trigger" id="paBursaryTrigger"
-                    onclick="paToggleBursaryPicker()" aria-haspopup="listbox">
-              <span id="paBursaryTriggerTxt">Select bursary…</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
-            </button>
-          </div>
-          <div class="pa-err" id="paEC">Please select a bursary above, or skip for now.</div>
-        </div>
-
-        <button type="button" class="pa-skip-link" onclick="paSkipChoose()">I haven't decided yet — skip for now</button>
-      </div>
-
-      <!-- ── Step: Institution (University or TVET) ── -->
+      <!-- Step 1: Institution -->
       <div class="pa-step" id="paS1">
-        <p class="pa-sh" id="paS1Heading">Which university are you applying to?</p>
-        <p class="pa-ss" id="paS1Sub">Select the South African university or college you want to apply to.</p>
+        <p class="pa-sh" id="paS1Heading">Select your institution</p>
+        <p class="pa-ss" id="paS1Sub">Choose the university or college you are applying to.</p>
 
         <div class="pa-f">
-          <label class="pa-lbl" id="paUniLbl">University  <span class="pa-req">*</span></label>
+          <label class="pa-lbl" id="paUniLbl">University / College <span class="pa-req">*</span></label>
           <div class="pa-uni-wrap" id="paUniWrap">
-            <!-- Trigger button -->
             <button type="button" class="pa-uni-trigger" id="paUniTrigger"
                     onclick="paTogglePicker()" aria-haspopup="listbox">
-              <span id="paUniTriggerTxt">Select university…</span>
+              <span id="paUniTriggerTxt">Select university or college…</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                    stroke="currentColor" stroke-width="2">
                 <path d="M6 9l6 6 6-6"/>
@@ -1164,10 +3091,27 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
         </div>
       </div>
 
-      <!-- ── Step: Programs ── -->
+      <!-- Step 2: Experience -->
+      <div class="pa-step" id="paS3">
+        <p class="pa-sh" id="paS3Heading">Have you applied here before?</p>
+        <p class="pa-ss" id="paS3Sub">This helps us tailor the process for you.</p>
+        <div class="pa-rg">
+          <label class="pa-ro">
+            <input type="radio" name="paApp" value="no">
+            <span>No — this is my first time applying</span>
+          </label>
+          <label class="pa-ro">
+            <input type="radio" name="paApp" value="yes">
+            <span>Yes — I've applied before</span>
+          </label>
+        </div>
+        <div class="pa-err" id="paEA" style="margin-top:8px;">Please select an option.</div>
+      </div>
+
+      <!-- Step 3: Programs -->
       <div class="pa-step" id="paS2">
-        <p class="pa-sh">What would you like to study?</p>
-        <p class="pa-ss">Enter up to 3 programs. Your first choice and its course code are required.</p>
+        <p class="pa-sh">Your program choices</p>
+        <p class="pa-ss">Enter up to 3 programs. Program 1 and its code are required</p>
         <div class="pa-g2">
           <div class="pa-f">
             <label class="pa-lbl" for="paP1">Program 1 <span class="pa-req">*</span></label>
@@ -1198,60 +3142,105 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
         </div>
       </div>
 
-      <!-- ── Step: Bursary — Privacy consent ── -->
-      <div class="pa-step" id="paSBP">
-        <p class="pa-sh">Before we continue</p>
-        <p class="pa-ss">Bursary applications require us to share a few of your details with the funder. Please review and accept our privacy terms to continue.</p>
-        <div class="pa-privacy-box">
-          <p>By applying for a bursary through QueryCrest, you agree that the personal information you submit (including your name, contact details, academic results, and financial need) may be shared with the relevant bursary provider or funder for the sole purpose of processing your application.</p>
-          <p>Your information will never be sold to third parties, and you can request its removal at any time. Read our full <a href="pages/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> for details on how we collect, use, and protect your data.</p>
+      <!-- Step 4: Credentials (ONLY for returning students) -->
+      <div class="pa-step" id="paS5">
+        <p class="pa-sh">Your student credentials</p>
+        <p class="pa-ss">Enter your existing student details.</p>
+        <div class="pa-f">
+          <label class="pa-lbl" for="studentNumber">Student Number <span class="pa-req">*</span></label>
+          <input class="pa-in" type="text" id="studentNumber" placeholder="e.g. 210012345">
+          <div class="pa-err" id="paESN">Required.</div>
         </div>
-        <label class="pa-consent" id="paConsentWrap">
-          <input type="checkbox" id="paPrivacyCheck">
-          <span>I have read and accept the <a href="pages/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and I consent to my information being shared with bursary funders for application purposes.</span>
-        </label>
-        <div class="pa-err" id="paEPriv" style="margin-top:8px;">Please accept the Privacy Policy to continue.</div>
-      </div>
-
-      <!-- ── Step: Bursary — How to apply / required documents ── -->
-      <div class="pa-step" id="paSBD">
-        <p class="pa-sh">How bursary applications work</p>
-        <p class="pa-ss">Follow these steps and have your documents ready before you apply.</p>
-        <ol class="pa-howto-steps">
-          <li>Sign in or create your free QueryCrest account.</li>
-          <li>Browse bursaries matched to your field of study and eligibility.</li>
-          <li>Upload the required documents (listed below) once per profile — reuse them for every bursary you apply to.</li>
-          <li>Submit your application and track its status from your dashboard.</li>
-        </ol>
-        <p class="pa-docs-sub">Documents you'll typically need</p>
-        <ul class="pa-docs-list">
-          <li><span class="pa-docs-check">&#10003;</span> Certified copy of your South African ID or birth certificate</li>
-          <li><span class="pa-docs-check">&#10003;</span> Latest academic results (Matric certificate or most recent transcript)</li>
-          <li><span class="pa-docs-check">&#10003;</span> Proof of registration or university/TVET acceptance letter (if already accepted)</li>
-          <li><span class="pa-docs-check">&#10003;</span> Proof of household income (parent/guardian payslips, affidavit, or SASSA letter)</li>
-          <li><span class="pa-docs-check">&#10003;</span> Signed motivational letter explaining your financial need and goals</li>
-          <li><span class="pa-docs-check">&#10003;</span> Bank confirmation letter in your name (or parent/guardian's)</li>
-        </ul>
-      </div>
-
-      <!-- ── Step: Returning applicant? ── -->
-      <div class="pa-step" id="paS3">
-        <p class="pa-sh" id="paS3Heading">Have you applied here before?</p>
-        <p class="pa-ss" id="paS3Sub">This helps us tailor the process for you.</p>
-        <div class="pa-rg">
-          <label class="pa-ro">
-            <input type="radio" name="paApp" value="no">
-            <span>No — this is my first time applying</span>
-          </label>
-          <label class="pa-ro">
-            <input type="radio" name="paApp" value="yes">
-            <span>Yes — I have applied here before</span>
-          </label>
+        <div class="pa-f">
+          <label class="pa-lbl" for="itsPin">ITS PIN <span class="pa-req">*</span></label>
+          <input class="pa-in" type="password" id="itsPin" placeholder="Enter your ITS PIN">
+          <div class="pa-err" id="paEPN">Required.</div>
         </div>
-        <div class="pa-err" id="paEA" style="margin-top:8px;">Please select an option.</div>
+        <div class="pa-f">
+          <label class="pa-lbl" for="amPW">Password <span class="pa-req">*</span></label>
+          <input class="pa-in" type="password" id="amPW" placeholder="Portal password">
+          <div class="pa-err" id="paEPW">Required.</div>
+        </div>
+        <div class="pa-f">
+          <label class="pa-consent" id="paConsentWrap">
+            <input type="checkbox" id="consentReturning">
+            <span>I have read and accept the <a href="pages/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and consent to my data being processed.</span>
+          </label>
+          <div class="pa-err" id="paECR" style="margin-top:8px;">Please accept the Privacy Policy to continue.</div>
+        </div>
       </div>
 
-      <!-- ── Step: Redirect message ── -->
+      <!-- Step: Bursary Application -->
+      <div class="pa-step" id="paSB">
+        <div class="pa-f" style="margin-bottom:18px;">
+          <label class="pa-lbl">Select Bursary <span class="pa-req">*</span></label>
+          <div class="pa-uni-wrap" id="paBursaryWrap">
+            <button type="button" class="pa-uni-trigger" id="paBursaryTrigger"
+                    onclick="paToggleBursaryPicker()" aria-haspopup="listbox">
+              <span id="paBursaryTriggerTxt">Select bursary&hellip;</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="pa-err" id="paEC">Please select a bursary.</div>
+        </div>
+
+        <!-- Documents info alert -->
+        <div class="pa-alert info" style="margin-bottom:16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12.01" y2="8"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+          <div>
+            <h4>Documents you'll likely need</h4>
+            <p style="margin-top:4px;">External bursary providers commonly require:</p>
+            <ul style="margin:8px 0 6px;padding-left:18px;">
+              <li>South African ID document (Certified)</li>
+              <li>Latest academic results (Certified)</li>
+              <li>Parent(s) or guardian(s) ID documents (Certified)</li>
+              <li>Proof of university acceptance or registration (where applicable)</li>
+              <li>CV (required by some bursaries)</li>
+              <li>Proof of residence (Certified)</li>
+              <li>Parent(s) or guardian(s) bank statements</li>
+              <li>Proof of unemployment, SASSA grant confirmation, or payslip</li>
+              <li>Motivational letter (required by some bursaries)</li>
+            </ul>
+            <p>These are commonly required by external bursary providers. Please ensure they're uploaded in the <a href="javascript:void(0)" id="bsGoToDocsLink">Documents</a> section of your QueryCrest profile before submitting.</p>
+          </div>
+        </div>
+
+        <!-- Have you applied before -->
+        <div class="pa-f" style="margin-bottom:6px;">
+          <label class="pa-lbl">Have you applied for this bursary before?</label>
+          <div style="display:flex;gap:16px;margin-top:8px;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.86rem;"><input type="radio" name="bsPrevApplied" value="no"> No</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.86rem;"><input type="radio" name="bsPrevApplied" value="yes"> Yes</label>
+          </div>
+          <div class="pa-err" id="paEP" style="margin-top:6px;">Please answer this question.</div>
+        </div>
+
+        <!-- Adviser notice -->
+        <div class="pa-alert warn" id="paAdviserNotice" style="display:none;margin-top:14px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div><h4>We'll take it from here</h4><p>A QueryCrest adviser will contact you to collect your previous application details so that we can submit your bursary application on your behalf.</p></div>
+        </div>
+
+        <!-- Application fee -->
+        <!--<div class="pa-fee" id="paFee">Application fee: <strong>unavailable</strong></div>-->
+
+        <!-- Promo code link -->
+        <!--<button type="button" class="pa-promo-link" id="paPromoLink" onclick="paTogglePromo()">+ Have a promo code?</button>-->
+
+        <!-- Promo code input (hidden by default) -->
+        <!--<div id="paPromoWrap" style="display:none;">
+          <div class="pa-promo-input-wrap">
+            <input class="pa-promo-input" id="paPromoCode" type="text" placeholder="Enter code">
+            <button type="button" class="pa-promo-apply-btn" onclick="paApplyPromo()">Apply</button>
+          </div>
+          <button type="button" class="pa-promo-link" onclick="paTogglePromo()" style="margin-top:8px;">− Hide promo code</button>
+        </div>-->
+      </div>
+
+      <!-- Step: Redirect message -->
       <div class="pa-step" id="paS4">
         <div class="pa-redirect-msg">
           <div class="pa-redirect-icon">✓</div>
@@ -1269,16 +3258,16 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 
     </div>
 
-    <!-- Footer — hidden on step 4 -->
+    <!-- Footer -->
     <div class="pa-ftr" id="paFtr">
       <button class="pa-btn secondary" id="paBK" onclick="paBkBtn()">Cancel</button>
-      <button class="pa-btn primary"   id="paNX" onclick="paNtBtn()">Next →</button>
+      <button class="pa-btn primary"   id="paNX" onclick="paNtBtn()">Next</button>
     </div>
 
   </div>
 </div>
 
-<!-- University picker panel — lives outside the modal DOM/scroll container -->
+<!-- University picker panel -->
 <div class="pa-uni-panel" id="paUniPanel" role="listbox">
   <div class="pa-uni-search-wrap">
     <svg class="pa-uni-search-ico" width="14" height="14"
@@ -1286,13 +3275,14 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
       <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
     </svg>
     <input class="pa-uni-search" id="paUniSearch" type="text"
-           placeholder="Search universities…"
+           placeholder="Search universities and colleges…"
            oninput="paFilterUni()" onkeydown="paSearchKey(event)">
   </div>
   <div class="pa-uni-list" id="paUniList"></div>
+  <div class="pa-uni-empty" id="paUniEmpty">No universities or colleges found</div>
 </div>
 
-<!-- Bursary picker panel — same pattern as the university picker -->
+<!-- Bursary picker panel -->
 <div class="pa-uni-panel" id="paBursaryPanel" role="listbox">
   <div class="pa-uni-search-wrap">
     <svg class="pa-uni-search-ico" width="14" height="14"
@@ -1304,17 +3294,19 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
            oninput="paFilterBursary()" onkeydown="paBursarySearchKey(event)">
   </div>
   <div class="pa-uni-list" id="paBursaryList"></div>
+  <div class="pa-uni-empty" id="paBursaryEmpty">No bursaries found</div>
 </div>
 
 <!-- ── SCRIPT ──────────────────────────────────────────────── -->
 <script>
 (function () {
   var PA_KEY = 'qc_pre_apply';
-  var paUni  = { v: '', l: '' };
+  var paUni  = { v: '', l: '', type: '' };
   var paIsReturning     = false;
   var paChosenBursary = null;
+  var paPromoApplied = false;
 
-  /* Bursaries a user can pick to be redirected to the official application site */
+  /* Bursaries */
   var BURSARIES = [
     { id: 'nsfas',       name: 'NSFAS',                 url: 'https://www.nsfas.org.za' },
     { id: 'funza',       name: 'Funza Lushaka',          url: 'https://www.funza.co.za' },
@@ -1324,7 +3316,7 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     { id: 'zabursaries', name: 'Zabursaries Database',   url: 'https://www.zabursaries.co.za' },
   ];
 
-  /* ── All 26 South African public universities (hardcoded — no endpoint fetch) ── */
+  /* Universities */
   var UNIVERSITIES = [
     { id:'uct',     name:'University of Cape Town',                    abbr:'UCT'    },
     { id:'wits',    name:'University of the Witwatersrand',            abbr:'Wits'   },
@@ -1353,7 +3345,7 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     { id:'univen',  name:'University of Venda',                        abbr:'Univen' },
   ];
 
-  /* ── All 50 South African public TVET colleges (hardcoded — no endpoint fetch) ── */
+  /* TVET Colleges */
   var TVET_COLLEGES = [
     { id:'boland',       name:'Boland TVET College' },
     { id:'buffalocity',  name:'Buffalo City TVET College' },
@@ -1407,23 +3399,31 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     { id:'western',      name:'Western TVET College' },
   ];
 
-  /* ── Build institution list in panel — source depends on selected type ── */
+  /* Build combined institution list */
   function buildUniList() {
     var list = document.getElementById('paUniList');
-    var source = paType === 'tvet' ? TVET_COLLEGES : UNIVERSITIES;
-    list.innerHTML = ''; // rebuild — the source can change between University and TVET
-    source.forEach(function (u) {
+    var combinedList = UNIVERSITIES.concat(TVET_COLLEGES);
+    list.innerHTML = '';
+    
+    combinedList.forEach(function (u) {
       var div = document.createElement('div');
       div.className = 'pa-uni-opt';
       div.setAttribute('role', 'option');
       div.dataset.value = u.id;
-      div.textContent = u.abbr ? (u.name + ' (' + u.abbr + ')') : u.name;
+      div.dataset.type = u.abbr ? 'university' : 'tvet';
+      
+      if (!u.abbr) {
+        div.textContent = u.name + ' (TVET College)';
+      } else {
+        div.textContent = u.name + ' (' + u.abbr + ')';
+      }
+      
       div.addEventListener('click', function () { paSelectUni(u); });
       list.appendChild(div);
     });
   }
 
-  /* ── Position the panel against the trigger, since it now lives outside the modal ── */
+  /* Position the panel */
   function paPositionPanel() {
     var trigger = document.getElementById('paUniTrigger');
     var panel   = document.getElementById('paUniPanel');
@@ -1434,7 +3434,7 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     panel.style.width = r.width + 'px';
   }
 
-  /* ── Toggle picker panel ── */
+  /* Toggle picker panel */
   window.paTogglePicker = function () {
     buildUniList();
     var trigger = document.getElementById('paUniTrigger');
@@ -1462,8 +3462,7 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     if (s) { s.value = ''; paFilterUni(); }
   }
 
-  /* Keep the panel aligned with the trigger if the window resizes while open,
-     and close it if the modal body is scrolled (so it never drifts out of place). */
+  /* Keep panel aligned on resize */
   window.addEventListener('resize', function () {
     var panel = document.getElementById('paUniPanel');
     if (panel && panel.classList.contains('open')) paPositionPanel();
@@ -1473,17 +3472,25 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     if (body) body.addEventListener('scroll', paClosePicker);
   });
 
-  /* ── Filter list (no "No universities found" message — list is always complete) ── */
+  /* Filter list with empty state */
   window.paFilterUni = function () {
     var q = (document.getElementById('paUniSearch').value || '').toLowerCase().trim();
     var opts = document.querySelectorAll('.pa-uni-opt');
+    var visibleCount = 0;
+    
     opts.forEach(function (o) {
       var match = !q || o.textContent.toLowerCase().indexOf(q) > -1;
       o.classList.toggle('hid', !match);
+      if (match) visibleCount++;
     });
+    
+    var emptyEl = document.getElementById('paUniEmpty');
+    if (emptyEl) {
+      emptyEl.classList.toggle('on', visibleCount === 0);
+    }
   };
 
-  /* Search keyboard: Enter picks first visible */
+  /* Search keyboard */
   window.paSearchKey = function (e) {
     if (e.key === 'Escape') { paClosePicker(); return; }
     if (e.key === 'Enter') {
@@ -1492,60 +3499,85 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     }
   };
 
-  /* ── Select an institution (university or TVET college) ── */
+  /* Select institution */
   function paSelectUni(u) {
-    paUni = { v: u.id, l: u.name };
+    paUni = { 
+      v: u.id, 
+      l: u.name,
+      type: u.abbr ? 'university' : 'tvet'
+    };
+    
     var trigger = document.getElementById('paUniTrigger');
     var triggerTxt = document.getElementById('paUniTriggerTxt');
     triggerTxt.textContent = u.name;
     trigger.classList.add('has-val');
     trigger.classList.remove('bad');
+    
     document.querySelectorAll('.pa-uni-opt').forEach(function (o) {
       o.classList.toggle('sel', o.dataset.value === u.id);
     });
+    
     document.getElementById('paEU').classList.remove('on');
     paClosePicker();
   }
 
-  /* Close picker on outside click (trigger OR the now-external panel) */
+  /* Close picker on outside click */
   document.addEventListener('click', function (e) {
     var wrap  = document.getElementById('paUniWrap');
     var panel = document.getElementById('paUniPanel');
     if (wrap && panel && !wrap.contains(e.target) && !panel.contains(e.target)) paClosePicker();
   });
 
-  /* ── Open / Close modal ── */
+  /* Open / Close modal */
   window.openPreApply = function () {
     document.getElementById('preApplyModal').classList.add('open');
+    document.body.classList.add('pa-modal-open');
     document.body.style.overflow = 'hidden';
     paResetState();
     showStep('type');
   };
   window.closePreApply = function () {
     document.getElementById('preApplyModal').classList.remove('open');
+    document.body.classList.remove('pa-modal-open');
     document.body.style.overflow = '';
     paClosePicker();
+    paCloseBursaryPicker();
   };
 
-  /* Reset all form state so re-opening the modal always starts clean */
+  /* Reset all form state */
   function paResetState() {
     paType = null;
-    paUni  = { v: '', l: '' };
+    paUni  = { v: '', l: '', type: '' };
     paIsReturning = false;
     paChosenBursary = null;
+    paPromoApplied = false;
     ['paP1','paC1','paP2','paC2','paP3','paC3'].forEach(function (id) {
       var el = g(id); if (el) el.value = '';
     });
+    ['studentNumber','itsPin','amPW'].forEach(function (id) {
+      var el = g(id); if (el) el.value = '';
+    });
     document.querySelectorAll('input[name="paApp"]').forEach(function (r) { r.checked = false; });
-    var pc = g('paPrivacyCheck'); if (pc) pc.checked = false;
+    document.querySelectorAll('input[name="bsPrevApplied"]').forEach(function (r) { r.checked = false; });
+    var consent = g('consentReturning'); if (consent) consent.checked = false;
+    var promoCode = g('paPromoCode'); if (promoCode) promoCode.value = '';
+    var promoWrap = g('paPromoWrap'); if (promoWrap) promoWrap.style.display = 'none';
+    var promoLink = g('paPromoLink'); if (promoLink) promoLink.textContent = '+ Have a promo code?';
+    var fee = g('paFee'); if (fee) fee.innerHTML = 'Application fee: <strong>unavailable</strong>';
     var trig = g('paUniTrigger'), trigTxt = g('paUniTriggerTxt');
     if (trig) trig.classList.remove('has-val', 'bad');
-    if (trigTxt) trigTxt.textContent = 'Select university…';
+    if (trigTxt) trigTxt.textContent = 'Select university or college…';
     var list = g('paUniList'); if (list) list.innerHTML = '';
+    var emptyEl = document.getElementById('paUniEmpty');
+    if (emptyEl) emptyEl.classList.remove('on');
     var bTrig = g('paBursaryTrigger'), bTrigTxt = g('paBursaryTriggerTxt');
     if (bTrig) bTrig.classList.remove('has-val', 'bad');
     if (bTrigTxt) bTrigTxt.textContent = 'Select bursary…';
     var bList = g('paBursaryList'); if (bList) bList.innerHTML = '';
+    var bEmpty = document.getElementById('paBursaryEmpty');
+    if (bEmpty) bEmpty.classList.remove('on');
+    var notice = document.getElementById('paAdviserNotice');
+    if (notice) notice.style.display = 'none';
     clearErrors();
   }
 
@@ -1560,30 +3592,71 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     }
   });
 
-  /* ── Step management (flow is dependent on the chosen application type) ── */
-  var paType = null; // 'uni' | 'tvet' | 'bursary'
-  var paKey  = 'type'; // current step key
+  /* Radio change for bursary - show/hide adviser notice */
+  document.addEventListener('change', function(e) {
+    if (e.target.name === 'bsPrevApplied') {
+      var notice = document.getElementById('paAdviserNotice');
+      if (notice) {
+        notice.style.display = e.target.value === 'yes' ? 'flex' : 'none';
+      }
+    }
+  });
 
-  /* Ordered step keys per application type. 'type' and 'redirect' are shared by all. */
+  /* Promo code toggle */
+  window.paTogglePromo = function () {
+    var promoWrap = document.getElementById('paPromoWrap');
+    var promoLink = document.getElementById('paPromoLink');
+    if (promoWrap.style.display === 'none') {
+      promoWrap.style.display = 'block';
+      promoLink.textContent = '';
+    } else {
+      promoWrap.style.display = 'none';
+      promoLink.textContent = '+ Have a promo code?';
+    }
+  };
+
+  /* Apply promo code */
+  window.paApplyPromo = function () {
+    var code = document.getElementById('paPromoCode').value.trim();
+    if (code) {
+      paPromoApplied = true;
+      var fee = document.getElementById('paFee');
+      if (fee) fee.innerHTML = 'Application fee: <strong style="color:#16a34a;">R0.00 (Promo applied)</strong>';
+      document.getElementById('paPromoCode').value = '';
+      document.getElementById('paPromoWrap').style.display = 'none';
+      document.getElementById('paPromoLink').textContent = '+ Have a promo code?';
+    }
+  };
+
+  /* Step management */
+  var paType = null;
+  var paKey  = 'type';
+
   var FLOWS = {
-    uni:     ['type', 'inst', 'programs', 'returning', 'redirect'],
-    tvet:    ['type', 'inst', 'programs', 'returning', 'redirect'],
-    bursary: ['type', 'returning', 'choose', 'privacy', 'docs', 'redirect'],
+    uni:     ['type', 'inst', 'returning', 'programs', 'credentials', 'redirect'],
+    bursary: ['type', 'bursary', 'redirect'],
   };
 
-  /* Step element + label lookup */
   var STEP_META = {
-    type:      { el: 'paS0',  label: 'Application Type' },
-    inst:      { el: 'paS1',  label: null /* set dynamically */ },
-    programs:  { el: 'paS2',  label: 'Programs' },
-    returning: { el: 'paS3',  label: 'Experience' },
-    choose:    { el: 'paSC',  label: 'Choose Bursary' },
-    privacy:   { el: 'paSBP', label: 'Privacy' },
-    docs:      { el: 'paSBD', label: 'How to Apply' },
-    redirect:  { el: 'paS4',  label: 'Done' },
+    type:        { el: 'paS0',  label: 'Application Type' },
+    inst:        { el: 'paS1',  label: 'Institution' },
+    returning:   { el: 'paS3',  label: 'Experience' },
+    programs:    { el: 'paS2',  label: 'Programs' },
+    credentials: { el: 'paS5',  label: 'Credentials' },
+    bursary:     { el: 'paSB',  label: 'Bursary Application' },
+    redirect:    { el: 'paS4',  label: 'Done' },
   };
 
-  function currentFlow() { return FLOWS[paType] || FLOWS.uni; }
+  function currentFlow() { 
+    var flow = FLOWS[paType] || FLOWS.uni;
+    
+    /* If first-time university applicant, remove credentials from flow */
+    if (paType === 'uni' && !paIsReturning) {
+      return flow.filter(function(step) { return step !== 'credentials'; });
+    }
+    
+    return flow;
+  }
 
   function showStep(key) {
     paKey = key;
@@ -1594,69 +3667,86 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     var el = document.getElementById(STEP_META[key].el);
     if (el) el.classList.add('on');
 
+    /* Footer visibility */
     var ftr = document.getElementById('paFtr');
-    if (key === 'redirect') {
-      if (ftr) ftr.style.display = 'none';
-      return;
+    if (key === 'type' || key === 'redirect') {
+      if (ftr) ftr.classList.remove('show');
+    } else {
+      if (ftr) ftr.classList.add('show');
     }
-    if (ftr) ftr.style.display = 'flex';
 
-    var total = flow.length - 1; // exclude the final redirect step from the counter
-    var stepNum = idx + 1;
+    /* Progress bar visibility - only for university flow */
+    var progLabels = document.getElementById('paProgLabels');
+    var progTrack = document.getElementById('paProgTrack');
+    if (paType === 'bursary' || key === 'type' || key === 'redirect') {
+      if (progLabels) progLabels.style.display = 'none';
+      if (progTrack) progTrack.style.display = 'none';
+    } else {
+      if (progLabels) progLabels.style.display = 'flex';
+      if (progTrack) progTrack.style.display = 'block';
+    }
+
+    /* Dynamic total based on returning status */
+    var total = paIsReturning ? 4 : 3;
+    var stepNum = idx;
     var pct = Math.round((stepNum / total) * 100);
 
     var label = STEP_META[key].label;
-    if (key === 'inst') label = paType === 'tvet' ? 'TVET College' : 'University';
-
-    document.getElementById('paPT').textContent = 'Step ' + stepNum + ' of ' + total + ' — ' + label;
-    document.getElementById('paPP').textContent  = pct + '%';
-    document.getElementById('paPF').style.width  = pct + '%';
-    var isFinalStep = (key === 'returning' && paType !== 'bursary') || key === 'docs';
-    document.getElementById('paNX').textContent  = isFinalStep ? 'Save & Continue →' : 'Next →';
-    document.getElementById('paBK').textContent  = key === 'type' ? 'Cancel' : '← Back';
-
-    /* Institution step: swap labels/placeholder for University vs TVET */
-    if (key === 'inst') {
-      var isT = paType === 'tvet';
-      g('paS1Heading').textContent = isT ? 'Which TVET college are you applying to?' : 'Which university are you applying to?';
-      g('paS1Sub').textContent     = isT ? 'Select the public TVET college you want to apply to.' : 'Select the South African university or college you want to apply to.';
-      g('paUniLbl').innerHTML      = (isT ? 'TVET College' : 'University / College') + ' <span class="pa-req">*</span>';
-      g('paUniTriggerTxt').textContent = paUni.l || (isT ? 'Select TVET college…' : 'Select university…');
+    
+    if (paType === 'uni') {
+      document.getElementById('paPT').textContent = 'Step ' + stepNum + ' of ' + total + ' — ' + label.toUpperCase();
+      document.getElementById('paPP').textContent  = pct + '%';
+      document.getElementById('paPF').style.width  = pct + '%';
     }
-
-    /* Dynamic "returning applicant" question, phrased for the chosen type */
-    if (key === 'returning') {
-      var heading = document.getElementById('paS3Heading');
-      var sub3    = document.getElementById('paS3Sub');
-      if (paType === 'bursary') {
-        heading.textContent = 'Is this your first time applying for a bursary?';
-        sub3.textContent = 'If you\u2019ve applied before, we\u2019ll take you straight to the bursary\u2019s official site so you can apply.';
+    
+    /* Button text */
+    if (paType === 'bursary') {
+      document.getElementById('paNX').textContent = 'Submit';
+      document.getElementById('paBK').textContent = 'Cancel';
+    } else {
+      var isFinalStep = (paIsReturning && key === 'credentials') || (!paIsReturning && key === 'programs');
+      document.getElementById('paNX').textContent = isFinalStep ? 'Submit' : 'Next';
+      if (idx === 1) {
+        document.getElementById('paBK').textContent = 'Cancel';
       } else {
-        heading.textContent = paUni.l
-          ? 'Have you applied to ' + paUni.l + ' before?'
-          : 'Have you applied here before?';
-        sub3.textContent = 'This helps us tailor the process for you.';
+        document.getElementById('paBK').textContent = 'Back';
       }
     }
 
-    /* Redirect step copy, tailored per type */
+    /* Institution step */
+    if (key === 'inst') {
+      g('paS1Heading').textContent = 'Select your institution';
+      g('paS1Sub').textContent = 'Choose the university or college you are applying to.';
+      g('paUniLbl').innerHTML = 'University / College <span class="pa-req">*</span>';
+      g('paUniTriggerTxt').textContent = paUni.l || 'Select university or college…';
+    }
+
+    /* Returning applicant question */
+    if (key === 'returning') {
+      var heading = document.getElementById('paS3Heading');
+      var sub3    = document.getElementById('paS3Sub');
+      heading.textContent = paUni.l
+        ? 'Have you applied to ' + paUni.l + ' before?'
+        : 'Have you applied here before?';
+      sub3.textContent = 'This helps us tailor the form.';
+    }
+
+    /* Redirect step copy */
     if (key === 'redirect') {
       var sub = document.getElementById('paRedirectSub');
       if (paType === 'bursary') {
-        sub.textContent = paChosenBursary
-          ? 'You\u2019ve opened ' + paChosenBursary.name + '\u2019s official application page in a new tab. Meanwhile, we\u2019re signing you in so your documents checklist is ready on your dashboard.'
-          : 'You\u2019re being taken to sign in so we can match your profile with bursary funders. Your documents checklist will be waiting for you on your dashboard.';
+        sub.textContent = 'Your bursary application has been submitted. We\'re signing you in so your documents checklist is ready on your dashboard.';
       } else {
-        sub.innerHTML = 'You\u2019re being taken to sign in so we can submit your application to <strong id="paRedirectUniName"></strong>. Your details will be pre-filled and ready to go.';
+        sub.innerHTML = 'You\'re being taken to sign in so we can submit your application to <strong id="paRedirectUniName"></strong>. Your details will be pre-filled and ready to go.';
         g('paRedirectUniName').textContent = paUni.l;
       }
     }
 
     var chip = document.getElementById('paChip');
-    if (key !== 'type' && key !== 'choose' && paUni.l && paType !== 'bursary') {
+    if (key !== 'type' && paUni.l && paType !== 'bursary') {
       document.getElementById('paChipName').textContent = paUni.l;
       chip.classList.add('on');
-    } else if (key !== 'type' && key !== 'choose' && paType === 'bursary' && paChosenBursary) {
+    } else if (key !== 'type' && paType === 'bursary' && paChosenBursary) {
       document.getElementById('paChipName').textContent = paChosenBursary.name;
       chip.classList.add('on');
     } else {
@@ -1664,34 +3754,43 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     }
   }
 
-  /* ── Type selection (Step 0) ── */
+  /* Type selection */
   window.paChooseType = function (t) {
     paType = t;
     var flow = currentFlow();
-    showStep(flow[1]); // move to the step right after 'type'
+    showStep(flow[1]);
   };
 
   window.paNtBtn = function () {
     clearErrors();
-    if (paKey === 'choose')    return sChoose();
-    if (paKey === 'inst')      return sInst();
-    if (paKey === 'programs')  return sPrograms();
-    if (paKey === 'privacy')   return sPrivacy();
-    if (paKey === 'docs')      return sDocs();
-    if (paKey === 'returning') return sReturning();
+    if (paType === 'bursary') return sBursary();
+    if (paKey === 'inst')        return sInst();
+    if (paKey === 'returning')   return sReturning();
+    if (paKey === 'programs')    return sPrograms();
+    if (paKey === 'credentials') return sCredentials();
   };
 
   window.paBkBtn = function () {
     clearErrors();
-    if (paKey === 'type') { window.closePreApply(); return; }
-    /* First-time bursary applicants skip 'choose', so send them back to 'returning' not 'choose' */
-    if (paKey === 'privacy' && paType === 'bursary' && !paIsReturning) {
-      showStep('returning');
+    
+    if (paType === 'bursary') {
+      window.closePreApply();
       return;
     }
+    
     var flow = currentFlow();
     var idx  = flow.indexOf(paKey);
-    if (idx <= 0) { window.closePreApply(); return; }
+    
+    if (idx === 1) {
+      window.closePreApply();
+      return;
+    }
+    
+    if (idx <= 0) { 
+      window.closePreApply(); 
+      return; 
+    }
+    
     showStep(flow[idx - 1]);
   };
 
@@ -1701,8 +3800,7 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     showStep(flow[idx + 1]);
   }
 
-  /* ── Bursary: choose one and get redirected to its official site ── */
-  /* ── Bursary picker (dropdown, same pattern as the university picker) ── */
+  /* Bursary picker */
   function buildBursaryList() {
     var list = document.getElementById('paBursaryList');
     if (!list) return;
@@ -1767,10 +3865,18 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
   window.paFilterBursary = function () {
     var q = (document.getElementById('paBursarySearch').value || '').toLowerCase().trim();
     var opts = document.querySelectorAll('#paBursaryPanel .pa-uni-opt');
+    var visibleCount = 0;
+    
     opts.forEach(function (o) {
       var match = !q || o.textContent.toLowerCase().indexOf(q) > -1;
       o.classList.toggle('hid', !match);
+      if (match) visibleCount++;
     });
+    
+    var emptyEl = document.getElementById('paBursaryEmpty');
+    if (emptyEl) {
+      emptyEl.classList.toggle('on', visibleCount === 0);
+    }
   };
 
   window.paBursarySearchKey = function (e) {
@@ -1793,34 +3899,35 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     });
     var err = g('paEC'); if (err) err.classList.remove('on');
     paCloseBursaryPicker();
-
-    /* Open the real bursary application site in a new tab */
-    window.open(b.url, '_blank', 'noopener');
-
-    /* Give the selection a moment to register visually, then continue */
-    setTimeout(function () { paGoNext(); }, 450);
   }
 
-  /* Close picker on outside click (trigger OR the now-external panel) */
+  /* Close picker on outside click */
   document.addEventListener('click', function (e) {
     var wrap  = document.getElementById('paBursaryWrap');
     var panel = document.getElementById('paBursaryPanel');
     if (wrap && panel && !wrap.contains(e.target) && !panel.contains(e.target)) paCloseBursaryPicker();
   });
 
-  window.paSkipChoose = function () {
-    paChosenBursary = null;
-    paGoNext();
-  };
-
-  function sChoose() {
+  function sBursary() {
+    var ok = true;
+    
     if (!paChosenBursary) {
       var trig = document.getElementById('paBursaryTrigger');
       if (trig) trig.classList.add('bad');
       g('paEC').classList.add('on');
-      return;
+      ok = false;
     }
-    paGoNext();
+    
+    var prevApplied = document.querySelector('input[name="bsPrevApplied"]:checked');
+    if (!prevApplied) {
+      g('paEP').classList.add('on');
+      ok = false;
+    }
+    
+    if (!ok) return;
+    
+    paIsReturning = prevApplied.value === 'yes';
+    finishApplication();
   }
 
   function sInst() {
@@ -1832,29 +3939,6 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
     paGoNext();
   }
 
-  function sPrograms() {
-    var p1 = g('paP1').value.trim(), c1 = g('paC1').value.trim(), ok = true;
-    if (!p1) { g('paP1').classList.add('bad'); g('paEP1').classList.add('on'); ok = false; }
-    if (!c1) { g('paC1').classList.add('bad'); g('paEC1').classList.add('on'); ok = false; }
-    if (!ok) return;
-    paGoNext();
-  }
-
-  function sPrivacy() {
-    var checked = g('paPrivacyCheck').checked;
-    if (!checked) {
-      g('paConsentWrap').classList.add('bad');
-      g('paEPriv').classList.add('on');
-      return;
-    }
-    paGoNext();
-  }
-
-  function sDocs() {
-    /* Purely informational, and the last content step before redirecting */
-    finishApplication();
-  }
-
   function sReturning() {
     var sel = document.querySelector('input[name="paApp"]:checked');
     if (!sel) {
@@ -1863,45 +3947,67 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
       return;
     }
     paIsReturning = sel.value === 'yes';
+    paGoNext();
+  }
 
-    if (paType === 'bursary') {
-      /* Not their first time → let them pick a bursary and go apply on its real site */
-      if (paIsReturning) { showStep('choose'); return; }
-      /* First time → skip straight to privacy consent, no bursary chosen yet */
-      showStep('privacy');
-      return;
+  function sPrograms() {
+    var p1 = g('paP1').value.trim(), c1 = g('paC1').value.trim(), ok = true;
+    if (!p1) { g('paP1').classList.add('bad'); g('paEP1').classList.add('on'); ok = false; }
+    if (!c1) { g('paC1').classList.add('bad'); g('paEC1').classList.add('on'); ok = false; }
+    if (!ok) return;
+    
+    /* If returning student, go to credentials. If first-time, submit directly */
+    if (paIsReturning) {
+      showStep('credentials');
+    } else {
+      finishApplication();
     }
-    /* University / TVET: this is the final data step before redirecting */
+  }
+
+  function sCredentials() {
+    var sn = g('studentNumber').value.trim();
+    var pin = g('itsPin').value.trim();
+    var pw = g('amPW').value.trim();
+    var consent = g('consentReturning').checked;
+    var ok = true;
+    
+    if (!sn) { g('studentNumber').classList.add('bad'); g('paESN').classList.add('on'); ok = false; }
+    if (!pin) { g('itsPin').classList.add('bad'); g('paEPN').classList.add('on'); ok = false; }
+    if (!pw) { g('amPW').classList.add('bad'); g('paEPW').classList.add('on'); ok = false; }
+    if (!consent) { g('paConsentWrap').classList.add('bad'); g('paECR').classList.add('on'); ok = false; }
+    
+    if (!ok) return;
     finishApplication();
   }
 
   function finishApplication() {
-    /* Save to sessionStorage */
     var payload = {
       application_type:   paType,
       has_applied_before:  paIsReturning,
       attempt_type:        paIsReturning ? 'second_time' : 'first_time',
     };
     if (paType === 'bursary') {
-      payload.privacy_accepted = true;
       if (paChosenBursary) {
         payload.bursary_choice = paChosenBursary.name;
         payload.bursary_choice_url = paChosenBursary.url;
       }
+      if (paPromoApplied) {
+        payload.promo_applied = true;
+      }
     } else {
       payload.university_name = paUni.l;
       payload.university_id   = paUni.v;
-      payload.institution_kind = paType === 'tvet' ? 'tvet' : 'university';
-      payload.programs      = [g('paP1').value.trim(), g('paP2').value.trim(), g('paP3').value.trim()].filter(Boolean);
-      payload.course_codes  = [g('paC1').value.trim(), g('paC2').value.trim(), g('paC3').value.trim()].filter(Boolean);
+      payload.institution_kind = paUni.type || 'university';
+      payload.programs      = [g('paP1').value.trim(), g('paP2').value.trim(), g('paP3').value.trim()];
+      payload.course_codes  = [g('paC1').value.trim(), g('paC2').value.trim(), g('paC3').value.trim()];
+      /* Credentials are sensitive: never persist them in browser storage.
+         Returning students will re-enter them securely after login. */
     }
     try { sessionStorage.setItem(PA_KEY, JSON.stringify(payload)); } catch (e) {}
     sessionStorage.setItem('qc_next_after_login', paType === 'bursary' ? 'bursary' : 'apply');
 
-    /* Show redirect message step */
     showStep('redirect');
 
-    /* Redirect after 2.8 seconds */
     setTimeout(function () {
       window.location.href = paType === 'bursary'
         ? 'account/login-signup.html?next=bursary'
@@ -1920,6 +4026,236 @@ footer{background:#0f172a;color:rgba(255,255,255,.65);padding:64px 24px 32px;}
 
 })();
 </script>
+
+
+
+
+
+
+
+
+
+<!-- Site Feedbcak widget -->
+
+<style>
+  #qc-fb-root {
+    --qc-blue-dark: #1F4E79;
+    --qc-blue: #2E74B5;
+    --qc-text: #222222;
+    --qc-muted: #6B7280;
+    --qc-border: #DCE3EA;
+    --qc-bg: #FFFFFF;
+    --qc-error: #B00020;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  }
+  #qc-fb-root * { box-sizing: border-box; }
+
+  .qc-fb-prompt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--qc-bg);
+    border: 1px solid var(--qc-border);
+    border-radius: 999px;
+    padding: 10px 16px;
+    box-shadow: 0 4px 18px rgba(31, 78, 121, 0.14);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+  }
+  .qc-fb-prompt.qc-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .qc-fb-prompt span.qc-fb-prompt-text { font-size: 13.5px; color: var(--qc-text); white-space: nowrap; }
+  .qc-fb-dismiss { background: none; border: none; color: var(--qc-muted); font-size: 15px; line-height: 1; cursor: pointer; padding: 2px 4px; }
+  .qc-fb-dismiss:hover { color: var(--qc-text); }
+
+  .qc-fb-panel {
+    display: none;
+    width: 300px;
+    background: var(--qc-bg);
+    border: 1px solid var(--qc-border);
+    border-radius: 10px;
+    box-shadow: 0 10px 32px rgba(31, 78, 121, 0.20);
+    padding: 18px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+  .qc-fb-panel.qc-open { display: block; }
+  .qc-fb-panel-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .qc-fb-panel-head h3 { margin: 0; font-size: 15px; color: var(--qc-blue-dark); }
+  .qc-fb-panel-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--qc-muted); }
+  .qc-fb-close { background: none; border: none; color: var(--qc-muted); font-size: 16px; cursor: pointer; padding: 0 0 0 8px; }
+  .qc-fb-close:hover { color: var(--qc-text); }
+
+  .qc-fb-field { margin-bottom: 10px; }
+  .qc-fb-field label { display: block; font-size: 12px; color: var(--qc-muted); margin-bottom: 4px; }
+  .qc-fb-field textarea, .qc-fb-field input {
+    width: 100%; border: 1px solid var(--qc-border); border-radius: 6px;
+    padding: 8px 10px; font-size: 13.5px; font-family: inherit; color: var(--qc-text); resize: vertical;
+  }
+  .qc-fb-field textarea { min-height: 70px; }
+  .qc-fb-field textarea:focus, .qc-fb-field input:focus {
+    outline: 2px solid var(--qc-blue); outline-offset: 1px; border-color: var(--qc-blue);
+  }
+
+  .qc-fb-submit {
+    width: 100%; background: var(--qc-blue-dark); color: #fff; border: none; border-radius: 6px;
+    padding: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .qc-fb-submit:hover { background: var(--qc-blue); }
+  .qc-fb-submit:disabled { background: #A9B7C4; cursor: not-allowed; }
+
+  .qc-fb-msg { font-size: 12.5px; margin-top: 8px; display: none; }
+  .qc-fb-msg.qc-show { display: block; }
+  .qc-fb-msg.qc-error { color: var(--qc-error); }
+  .qc-fb-msg.qc-success { color: #1B5E20; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qc-fb-prompt { transition: none; }
+  }
+</style>
+
+<div id="qc-fb-root">
+  <div class="qc-fb-panel" id="qcFbPanel">
+    <div class="qc-fb-panel-head">
+      <div>
+        <h3>What's the issue?</h3>
+        <p>Only your report is required.</p>
+      </div>
+      <button class="qc-fb-close" id="qcFbClose" aria-label="Close">&times;</button>
+    </div>
+    <form id="qcFbForm" novalidate>
+      <div class="qc-fb-field">
+        <label for="qcFbReport">Report</label>
+        <textarea id="qcFbReport" name="feedback_report" required
+          placeholder="Describe what's wrong, or what you'd like us to know"></textarea>
+      </div>
+      <div class="qc-fb-field">
+        <label for="qcFbName">Name (optional)</label>
+        <input type="text" id="qcFbName" name="feedback_name" autocomplete="name">
+      </div>
+      <div class="qc-fb-field">
+        <label for="qcFbEmail">Email (optional)</label>
+        <input type="email" id="qcFbEmail" name="feedback_email" autocomplete="email">
+      </div>
+      <button type="submit" class="qc-fb-submit" id="qcFbSubmit">Send feedback</button>
+      <p class="qc-fb-msg" id="qcFbMsg"></p>
+    </form>
+  </div>
+
+  <div class="qc-fb-prompt" id="qcFbPrompt">
+    <span class="qc-fb-prompt-text">Something feel off on this page?</span>
+    <button class="qc-fb-dismiss" id="qcFbDismiss" aria-label="Dismiss">&times;</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const FEEDBACK_ENDPOINT =
+    "https://xkjsydeavdcarwkthppz.supabase.co/functions/v1/site-feedback";
+
+  const SESSION_KEY = "qc_feedback_widget_dismissed";
+  const SHOW_DELAY_MS = 6000;
+
+  const prompt = document.getElementById("qcFbPrompt");
+  const panel = document.getElementById("qcFbPanel");
+  const dismissBtn = document.getElementById("qcFbDismiss");
+  const closeBtn = document.getElementById("qcFbClose");
+  const form = document.getElementById("qcFbForm");
+  const submitBtn = document.getElementById("qcFbSubmit");
+  const msg = document.getElementById("qcFbMsg");
+
+  if (sessionStorage.getItem(SESSION_KEY) === "true") return;
+
+  setTimeout(() => {
+    if (sessionStorage.getItem(SESSION_KEY) !== "true") {
+      prompt.classList.add("qc-visible");
+    }
+  }, SHOW_DELAY_MS);
+
+  function dismissForSession() {
+    sessionStorage.setItem(SESSION_KEY, "true");
+    prompt.classList.remove("qc-visible");
+    panel.classList.remove("qc-open");
+  }
+
+  dismissBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dismissForSession();
+  });
+
+  prompt.addEventListener("click", () => {
+    prompt.classList.remove("qc-visible");
+    panel.classList.add("qc-open");
+    document.getElementById("qcFbReport").focus();
+  });
+
+  closeBtn.addEventListener("click", () => {
+    panel.classList.remove("qc-open");
+  });
+
+  function showMsg(text, isError) {
+    msg.textContent = text;
+    msg.className = "qc-fb-msg qc-show " + (isError ? "qc-error" : "qc-success");
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const report = document.getElementById("qcFbReport").value.trim();
+    const name = document.getElementById("qcFbName").value.trim();
+    const email = document.getElementById("qcFbEmail").value.trim();
+
+    if (!report) {
+      showMsg("Please describe the issue before sending.", true);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    msg.classList.remove("qc-show");
+
+    try {
+      const res = await fetch(FEEDBACK_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          feedback_report: report,
+          feedback_name: name || null,
+          feedback_email: email || null,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        showMsg(data.error || "Something went wrong. Please try again.", true);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send feedback";
+        return;
+      }
+
+      showMsg("Thanks, we've got it.", false);
+      form.reset();
+      submitBtn.textContent = "Send feedback";
+      dismissForSession();
+      setTimeout(() => { panel.classList.remove("qc-open"); }, 1400);
+    } catch (err) {
+      showMsg("Network error. Please try again.", true);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send feedback";
+    }
+  });
+})();
+</script>
+<!-- END-Site Feedbcak widget -->
+
 
 </body>
 </html>
