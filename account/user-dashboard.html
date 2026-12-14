@@ -1665,11 +1665,40 @@ function initExitGuard(){
   });
 }
 
+function isParentalConsentLink(link){
+  const path=(link||"").trim().replace(/\.html$/i,"").replace(/\/+$/,"");
+  return path==="/account/parental-consent"||path.endsWith("/account/parental-consent")||/(^|\/)parental-consent$/i.test(path);
+}
+async function openParentalConsentFromModal(btn){
+  if(btn)spin(btn);
+  try{
+    const res=await authFetch(`${API}/generateConsentToken`,{method:"POST"});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.url){showToast(data.error||"Could not open consent form.","error");return;}
+    window.location.href=data.url;
+  }catch(err){
+    console.error("[parental-consent]",err);
+    showToast("Could not open consent form.","error");
+  }finally{
+    if(btn)unspin(btn,btn.dataset.origText||"Complete Consent Form");
+  }
+}
 async function loadSystemModal(){
   try{const res=await authFetch(`${API}/system-modal`);if(!res.ok)return;const data=await res.json();if(!data.modal)return;const md=data.modal;
     const el=document.getElementById("systemModal"),tl=document.getElementById("modalTitle22"),mg=document.getElementById("modalMessage"),bt=document.getElementById("modalButton22");
     if(tl)tl.textContent=md.title||"Notice";if(mg)mg.textContent=md.message||"";
-    if(bt){if(!md.button_link?.trim()){bt.style.display="none";}else{bt.style.display="inline-block";bt.textContent=md.button_text||"Continue";bt.onclick=()=>{window.location.href=md.button_link;};}}
+    if(bt){
+      if(!md.button_link?.trim()){bt.style.display="none";}
+      else{
+        bt.style.display="inline-block";
+        bt.textContent=md.button_text||"Continue";
+        if(isParentalConsentLink(md.button_link)){
+          bt.onclick=()=>{openParentalConsentFromModal(bt);};
+        }else{
+          bt.onclick=()=>{window.location.href=md.button_link;};
+        }
+      }
+    }
     if(el)el.classList.add("show");
   }catch(err){console.error("[system-modal]",err);}
 }

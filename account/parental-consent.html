@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="referrer" content="no-referrer"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Parent / Guardian Consent — QueryCrest</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--surface:#f1f5f9;--surface2:#e2e8f0;
+  --primary:#3498db;--primary-dark:#2980b9;--primary-light:#5dade2;
+  --primary-d:rgba(52,152,219,.1);
+  --dark:#34495e;--dark2:#2c3e50;
+  --green:#27ae60;--green-d:rgba(39,174,96,.1);
+  --red:#e74c3c;--red-d:rgba(231,76,60,.1);
+  --orange:#e67e22;--orange-d:rgba(230,126,34,.1);
+  --t1:#2c3e50;--t2:#5d6d7e;--t3:#95a5a6;
+  --bdr:#e8eef3;--bdr2:#cbd5e0;
+  --r:8px;--r2:14px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+  --shadow2:0 12px 40px rgba(52,152,219,.18);
+  --nav-h:58px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:15px;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;line-height:1.55;}
+
+.top-nav{
+  position:sticky;top:0;z-index:100;
+  height:var(--nav-h);
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;
+  padding:0 28px;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 2px 12px rgba(44,62,80,.05);
+}
+.nav-brand{
+  display:flex;align-items:center;gap:9px;
+  text-decoration:none;
+}
+.nav-logo{
+  width:30px;height:30px;border-radius:7px;
+  background:var(--primary);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:800;color:#fff;
+}
+.nav-brand-txt{font-size:.88rem;font-weight:700;color:var(--dark2);letter-spacing:-.01em;}
+.nav-brand-txt em{color:var(--primary);font-style:normal;}
+
+.page{
+  max-width:720px;
+  margin:0 auto;
+  padding:36px 20px 64px;
+}
+.page-head{margin-bottom:22px;}
+.page-head h1{
+  font-size:1.55rem;font-weight:700;color:var(--dark2);
+  letter-spacing:-.02em;margin-bottom:6px;
+}
+.page-head p{color:var(--t2);font-size:.9rem;}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--bdr);
+  border-radius:var(--r2);
+  box-shadow:var(--shadow);
+  padding:28px 26px;
+}
+.state-panel{
+  text-align:center;
+  padding:48px 28px;
+}
+.state-ico{
+  width:56px;height:56px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:16px;font-size:1.4rem;
+}
+.state-ico.loading{background:var(--primary-d);color:var(--primary-dark);}
+.state-ico.error{background:var(--red-d);color:var(--red);}
+.state-ico.success{background:var(--green-d);color:var(--green);}
+.state-ico.pending{background:var(--orange-d);color:var(--orange);}
+.state-panel h2{font-size:1.2rem;font-weight:700;color:var(--dark2);margin-bottom:8px;}
+.state-panel p{color:var(--t2);font-size:.9rem;max-width:420px;margin:0 auto 20px;}
+
+.spinner{
+  width:28px;height:28px;border:3px solid var(--primary-d);
+  border-top-color:var(--primary);border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.section-label{
+  font-size:.72rem;font-weight:600;color:var(--t3);
+  text-transform:uppercase;letter-spacing:.07em;
+  margin:22px 0 12px;
+}
+.section-label:first-of-type{margin-top:0;}
+
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.ff{display:flex;flex-direction:column;gap:6px;}
+.ff.full{grid-column:1/-1;}
+.ff label{font-size:.8rem;font-weight:500;color:var(--dark);}
+.ff .hint{font-size:.72rem;color:var(--t3);margin-top:-2px;}
+.inp,.sel{
+  width:100%;padding:11px 13px;
+  border:1px solid var(--bdr2);border-radius:var(--r);
+  font-family:'Poppins',sans-serif;font-size:.88rem;color:var(--t1);
+  background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.inp:focus,.sel:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--primary-d);
+}
+.inp:invalid:not(:placeholder-shown),.sel:invalid:not(:placeholder-shown){
+  border-color:#f5b7b1;
+}
+.inp.error,.sel.error{border-color:var(--red);}
+
+.declaration-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;background:var(--surface);border-radius:var(--r);
+  border:1px solid var(--bdr);margin-bottom:4px;
+}
+.declaration-row p{font-size:.86rem;color:var(--t2);flex:1;}
+.declaration-row .ok-badge{
+  display:none;font-size:.72rem;font-weight:600;color:var(--green);
+  background:var(--green-d);padding:4px 10px;border-radius:99px;white-space:nowrap;
+}
+.declaration-row.done .ok-badge{display:inline-flex;}
+
+.checks{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.check{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 14px;border:1px solid var(--bdr);border-radius:var(--r);
+  background:#fff;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.check:hover{border-color:var(--primary-light);background:var(--primary-d);}
+.check input{
+  margin-top:3px;width:16px;height:16px;accent-color:var(--primary);flex-shrink:0;cursor:pointer;
+}
+.check span{font-size:.84rem;color:var(--t1);line-height:1.45;}
+
+.actions{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;
+  padding-top:20px;border-top:1px solid var(--bdr);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:var(--r);border:none;
+  font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:background .15s,box-shadow .15s,opacity .15s;
+  text-decoration:none;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover:not(:disabled){background:var(--primary-dark);box-shadow:var(--shadow2);}
+.btn-outline{background:#fff;color:var(--dark2);border:1px solid var(--bdr2);}
+.btn-outline:hover:not(:disabled){background:var(--surface);border-color:var(--t3);}
+.btn-loading{position:relative;color:transparent!important;}
+.btn-loading::after{
+  content:"";position:absolute;width:18px;height:18px;
+  border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+  border-radius:50%;animation:spin .6s linear infinite;
+}
+
+.form-error{
+  display:none;margin-top:14px;padding:12px 14px;
+  background:var(--red-d);color:#b91c1c;border-radius:var(--r);
+  font-size:.84rem;
+}
+.form-error.show{display:block;}
+
+/* Declaration modal */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(44,62,80,.45);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.show{display:flex;}
+.modal-card{
+  background:#fff;border-radius:var(--r2);width:100%;max-width:640px;
+  max-height:min(86vh,720px);display:flex;flex-direction:column;
+  box-shadow:var(--shadow2);outline:none;
+}
+.modal-h{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--bdr);flex-shrink:0;
+}
+.modal-h h2{font-size:1.05rem;font-weight:700;color:var(--dark2);}
+.modal-x{
+  width:34px;height:34px;border:none;background:var(--surface);
+  border-radius:var(--r);cursor:pointer;font-size:1.2rem;color:var(--t2);
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.modal-x:hover{background:var(--surface2);color:var(--dark);}
+.modal-b{
+  padding:20px 22px;overflow-y:auto;flex:1;
+  font-size:.88rem;color:var(--t1);
+}
+.modal-b h3{font-size:.95rem;font-weight:700;color:var(--dark2);margin:18px 0 8px;}
+.modal-b h3:first-child{margin-top:0;}
+.modal-b p{margin-bottom:10px;color:var(--t2);}
+.modal-b a{color:var(--primary-dark);font-weight:500;}
+.modal-b ul{margin:0 0 12px 18px;color:var(--t2);}
+.modal-b li{margin-bottom:4px;}
+.modal-f{
+  padding:14px 20px;border-top:1px solid var(--bdr);
+  display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;
+}
+
+.hidden{display:none!important;}
+
+@media(max-width:640px){
+  .page{padding:24px 14px 48px;}
+  .panel{padding:22px 16px;}
+  .fg{grid-template-columns:1fr;}
+  .declaration-row{flex-direction:column;align-items:flex-start;}
+  .actions .btn{width:100%;}
+  .top-nav{padding:0 16px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav" aria-label="Site">
+  <a class="nav-brand" href="https://www.querycrest.com/" rel="noopener">
+    <span class="nav-logo" aria-hidden="true">QC</span>
+    <span class="nav-brand-txt">Query<em>Crest</em></span>
+  </a>
+</nav>
+
+<main class="page">
+  <header class="page-head">
+    <h1>Parent / Guardian Consent</h1>
+    <p>Complete this form so the student can use QueryCrest application services.</p>
+  </header>
+
+  <!-- Loading -->
+  <section id="stateLoading" class="panel state-panel" aria-live="polite" aria-busy="true">
+    <div class="state-ico loading" aria-hidden="true"><div class="spinner"></div></div>
+    <h2>Checking your session</h2>
+    <p>Please wait while we validate the consent link. Do not refresh this page.</p>
+  </section>
+
+  <!-- Expired / invalid -->
+  <section id="stateExpired" class="panel state-panel hidden" aria-live="polite">
+    <div class="state-ico error" aria-hidden="true">!</div>
+    <h2>Session expired or invalid</h2>
+    <p>This consent link is missing, expired, or no longer valid. Ask the student to open a new link from their QueryCrest dashboard.</p>
+    <a class="btn btn-primary" href="https://www.querycrest.com/account/login-signup">Go to Login</a>
+  </section>
+
+  <!-- Generic error -->
+  <section id="stateError" class="panel state-panel hidden" aria-live="assertive">
+    <div class="state-ico error" aria-hidden="true">!</div>
+    <h2>Something went wrong</h2>
+    <p id="stateErrorMsg">We could not continue right now. Please try again from the student dashboard.</p>
+    <a class="btn btn-outline" href="https://www.querycrest.com/account/login-signup">Return to Login</a>
+  </section>
+
+  <!-- Security / feature not enabled yet -->
+  <section id="statePendingEnable" class="panel state-panel hidden" aria-live="polite">
+    <div class="state-ico pending" aria-hidden="true">…</div>
+    <h2>Consent form not available yet</h2>
+    <p>The secure consent service is still being finalised. Please return to the student dashboard and try again once it is enabled.</p>
+    <a class="btn btn-outline" href="https://www.querycrest.com/account/user-dashboard">Return to Dashboard</a>
+  </section>
+
+  <!-- Verification pending (placeholder for guardian verification step) -->
+  <section id="stateVerifyPending" class="panel state-panel hidden" aria-live="polite">
+    <div class="state-ico pending" aria-hidden="true">…</div>
+    <h2>Verification in progress</h2>
+    <p>We are confirming guardian verification before consent can be recorded. This may take a moment.</p>
+  </section>
+
+  <!-- Success -->
+  <section id="stateSuccess" class="panel state-panel hidden" aria-live="polite">
+    <div class="state-ico success" aria-hidden="true">✓</div>
+    <h2>Consent recorded</h2>
+    <p>Thank you. Parental / guardian consent has been saved. The student can continue using QueryCrest.</p>
+    <a class="btn btn-primary" id="btnReturnDashboard" href="https://www.querycrest.com/account/user-dashboard">Return to Dashboard</a>
+  </section>
+
+  <!-- Form -->
+  <section id="stateForm" class="panel hidden">
+    <form id="consentForm" novalidate>
+      <p class="section-label">Consent declaration</p>
+      <div class="declaration-row" id="declarationStatus">
+        <p>Please read the Parent / Legal Guardian Consent declaration before continuing.</p>
+        <span class="ok-badge" aria-live="polite">Read</span>
+        <button type="button" class="btn btn-outline" id="btnOpenDeclaration">Read Consent Declaration</button>
+      </div>
+
+      <p class="section-label">Guardian details</p>
+      <div class="fg">
+        <div class="ff">
+          <label for="guardianFirstName">First name</label>
+          <input class="inp" id="guardianFirstName" name="guardian_first_name" type="text" autocomplete="given-name" required maxlength="100" placeholder="First name"/>
+        </div>
+        <div class="ff">
+          <label for="guardianLastName">Surname</label>
+          <input class="inp" id="guardianLastName" name="guardian_last_name" type="text" autocomplete="family-name" required maxlength="100" placeholder="Surname"/>
+        </div>
+        <div class="ff full">
+          <label for="relationship">Relationship to student</label>
+          <select class="sel" id="relationship" name="relationship" required>
+            <option value="" disabled selected>Select relationship</option>
+            <option value="parent">Parent</option>
+            <option value="legal_guardian">Legal guardian</option>
+            <option value="other_authorised">Other legally authorised person</option>
+          </select>
+        </div>
+        <div class="ff">
+          <label for="guardianEmail">Email</label>
+          <input class="inp" id="guardianEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"/>
+        </div>
+        <div class="ff">
+          <label for="guardianPhone">Contact number</label>
+          <input class="inp" id="guardianPhone" name="phone" type="tel" autocomplete="tel" required maxlength="32" placeholder="e.g. 082 000 0000"/>
+        </div>
+        <div class="ff full">
+          <label for="signatureName">Full legal name (electronic signature)</label>
+          <input class="inp" id="signatureName" name="signature_name" type="text" autocomplete="name" required maxlength="200" placeholder="Type your full legal name"/>
+          <span class="hint">By typing your name you are signing this consent electronically.</span>
+        </div>
+      </div>
+
+      <p class="section-label">Confirmations</p>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox" id="confirmAuthority" name="confirm_authority" required/>
+          <span>I confirm that I am legally allowed to give permission for this student (authority to consent).</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="confirmRead" name="confirm_read" required/>
+          <span>I have read and understood this declaration and the linked policies.</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="confirmVoluntary" name="confirm_voluntary" required/>
+          <span>I give this permission freely and confirm that the details I provide are correct.</span>
+        </label>
+      </div>
+
+      <div class="form-error" id="formError" role="alert"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="btnSubmit" disabled>Submit Consent</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- Declaration modal (section 9 content) -->
+<div class="modal-bg" id="declarationModal" role="presentation">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="declarationModalTitle" tabindex="-1">
+    <div class="modal-h">
+      <h2 id="declarationModalTitle">Parent / Legal Guardian Consent</h2>
+      <button type="button" class="modal-x" id="btnCloseDeclaration" aria-label="Close declaration">&times;</button>
+    </div>
+    <div class="modal-b" id="declarationBody">
+      <h3>I. About QueryCrest</h3>
+      <p>QueryCrest helps students find education opportunities and prepare, submit and manage applications to universities, colleges and bursary providers. This form asks for your permission for the student to use these services.</p>
+
+      <h3>II. Personal information</h3>
+      <p>To help with applications, QueryCrest may need the student’s name, contact details, identity information, school results and supporting documents. I give permission for QueryCrest to use and keep the information needed for these services. Relevant information may be shared with the institutions or service providers needed to process the applications.</p>
+
+      <h3>III. Permission to assist with applications</h3>
+      <p>I allow the student to use QueryCrest and allow QueryCrest to help with applications requested by the student. Some services may have a fee. This form does not give permission for unlimited payments or purchases.</p>
+
+      <h3>IV. Application results and responsibilities</h3>
+      <p>I understand that universities, colleges and bursary providers make their own decisions. QueryCrest cannot promise admission or funding. I will help ensure that the information and documents provided are correct and genuine.</p>
+
+      <h3>V. Privacy and my choices</h3>
+      <p>I may ask QueryCrest about the student’s personal information, request corrections or withdraw my permission, subject to the law. Withdrawing permission may mean that some services cannot continue.</p>
+
+      <h3>VI. Declaration</h3>
+      <p>I confirm that I am legally allowed to give permission for this student. I have read and understood this form and the policies below. I give my permission freely and confirm that the details I provide are correct.</p>
+
+      <p>
+        <a href="https://www.querycrest.com/pages/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        ·
+        <a href="https://www.querycrest.com/pages/disclaimer" target="_blank" rel="noopener noreferrer">Disclaimer</a>
+        ·
+        <a href="https://www.querycrest.com/pages/termsOfService" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+      </p>
+    </div>
+    <div class="modal-f">
+      <button type="button" class="btn btn-primary" id="btnUnderstood">I Have Read and Understood</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var API = "https://icvegtgayxjqtwpyhqpm.supabase.co/functions/v1";
+  var LOGIN_URL = "https://www.querycrest.com/account/login-signup";
+  var TOKEN_RE = /^[0-9a-f]{64}$/;
+
+  /** In-memory only — never localStorage / sessionStorage */
+  var consentToken = null;
+  var consentVersion = null;
+  var declarationText = null;
+  var declarationRead = false;
+  var lastFocus = null;
+
+  var els = {
+    loading: document.getElementById("stateLoading"),
+    expired: document.getElementById("stateExpired"),
+    error: document.getElementById("stateError"),
+    errorMsg: document.getElementById("stateErrorMsg"),
+    pendingEnable: document.getElementById("statePendingEnable"),
+    verify: document.getElementById("stateVerifyPending"),
+    success: document.getElementById("stateSuccess"),
+    formPanel: document.getElementById("stateForm"),
+    form: document.getElementById("consentForm"),
+    formError: document.getElementById("formError"),
+    submit: document.getElementById("btnSubmit"),
+    openDecl: document.getElementById("btnOpenDeclaration"),
+    declStatus: document.getElementById("declarationStatus"),
+    modal: document.getElementById("declarationModal"),
+    modalCard: document.querySelector("#declarationModal .modal-card"),
+    closeDecl: document.getElementById("btnCloseDeclaration"),
+    understood: document.getElementById("btnUnderstood"),
+    firstName: document.getElementById("guardianFirstName"),
+    lastName: document.getElementById("guardianLastName"),
+    relationship: document.getElementById("relationship"),
+    email: document.getElementById("guardianEmail"),
+    phone: document.getElementById("guardianPhone"),
+    signature: document.getElementById("signatureName"),
+    cAuthority: document.getElementById("confirmAuthority"),
+    cRead: document.getElementById("confirmRead"),
+    cVoluntary: document.getElementById("confirmVoluntary")
+  };
+
+  function showState(name) {
+    var map = {
+      loading: els.loading,
+      expired: els.expired,
+      error: els.error,
+      pendingEnable: els.pendingEnable,
+      verify: els.verify,
+      success: els.success,
+      form: els.formPanel
+    };
+    Object.keys(map).forEach(function (k) {
+      map[k].classList.toggle("hidden", k !== name);
+    });
+  }
+
+  function clearTokenAndRedirect() {
+    consentToken = null;
+    location.replace(LOGIN_URL);
+  }
+
+  function extractTokenFromFragment() {
+    var hash = (location.hash || "").replace(/^#/, "");
+    if (!hash) return null;
+    var params = new URLSearchParams(hash.indexOf("=") >= 0 ? hash : ("token=" + hash));
+    var token = (params.get("token") || "").trim().toLowerCase();
+    history.replaceState(null, "", location.pathname + location.search);
+    return token || null;
+  }
+
+  function setFormError(msg) {
+    if (!msg) {
+      els.formError.textContent = "";
+      els.formError.classList.remove("show");
+      return;
+    }
+    els.formError.textContent = msg;
+    els.formError.classList.add("show");
+  }
+
+  function isEmailValid(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  function isPhoneValid(v) {
+    var digits = v.replace(/\D/g, "");
+    return digits.length >= 10 && digits.length <= 15;
+  }
+
+  function formIsValid() {
+    var first = els.firstName.value.trim();
+    var last = els.lastName.value.trim();
+    var rel = els.relationship.value;
+    var email = els.email.value.trim();
+    var phone = els.phone.value.trim();
+    var sig = els.signature.value.trim();
+    return (
+      declarationRead &&
+      first.length >= 1 &&
+      last.length >= 1 &&
+      !!rel &&
+      isEmailValid(email) &&
+      isPhoneValid(phone) &&
+      sig.length >= 2 &&
+      els.cAuthority.checked &&
+      els.cRead.checked &&
+      els.cVoluntary.checked
+    );
+  }
+
+  function refreshSubmitState() {
+    els.submit.disabled = !formIsValid();
+  }
+
+  function openDeclarationModal() {
+    lastFocus = document.activeElement;
+    els.modal.classList.add("show");
+    document.body.style.overflow = "hidden";
+    els.modalCard.focus();
+  }
+
+  function closeDeclarationModal() {
+    els.modal.classList.remove("show");
+    document.body.style.overflow = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  function markDeclarationRead() {
+    declarationRead = true;
+    els.declStatus.classList.add("done");
+    els.openDecl.textContent = "View Declaration Again";
+    closeDeclarationModal();
+    refreshSubmitState();
+  }
+
+  function getFocusable(container) {
+    return Array.prototype.slice.call(
+      container.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter(function (el) {
+      return el.offsetParent !== null || el === els.modalCard;
+    });
+  }
+
+  async function validateToken(token) {
+    var res = await fetch(API + "/validateConsentToken", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store"
+      },
+      body: JSON.stringify({ token: token }),
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      cache: "no-store"
+    });
+    var data = {};
+    try { data = await res.json(); } catch (_) {}
+    return { ok: res.ok, status: res.status, data: data };
+  }
+
+  async function submitConsent(payload) {
+    var res = await fetch(API + "/submitParentalConsent", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store"
+      },
+      body: JSON.stringify(payload),
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      cache: "no-store"
+    });
+    var data = {};
+    try { data = await res.json(); } catch (_) {}
+    return { ok: res.ok, status: res.status, data: data };
+  }
+
+  function isUiPreview() {
+    try {
+      return new URLSearchParams(location.search).get("preview") === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function boot() {
+    /* Local UI review only: open account/parental-consent.html?preview=1
+       Remove before relying on this in production traffic. */
+    if (isUiPreview()) {
+      history.replaceState(null, "", location.pathname + "?preview=1");
+      consentVersion = "2026-12-v1";
+      consentToken = "0".repeat(64); /* placeholder so form submit path can be exercised in preview */
+      showState("form");
+      refreshSubmitState();
+      return;
+    }
+
+    var token = extractTokenFromFragment();
+    if (!token || !TOKEN_RE.test(token)) {
+      clearTokenAndRedirect();
+      return;
+    }
+    consentToken = token;
+
+    try {
+      var result = await validateToken(consentToken);
+      if (result.status === 503 || (result.data && result.data.code === "security_pending")) {
+        showState("pendingEnable");
+        return;
+      }
+      if (!result.ok || !result.data || result.data.valid !== true) {
+        consentToken = null;
+        showState("expired");
+        return;
+      }
+      consentVersion = result.data.consent_version || null;
+      declarationText = result.data.declaration || null;
+      showState("form");
+      refreshSubmitState();
+    } catch (_) {
+      showState("error");
+    }
+  }
+
+  els.openDecl.addEventListener("click", openDeclarationModal);
+  els.closeDecl.addEventListener("click", closeDeclarationModal);
+  els.understood.addEventListener("click", markDeclarationRead);
+
+  els.modal.addEventListener("click", function (e) {
+    if (e.target === els.modal) closeDeclarationModal();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!els.modal.classList.contains("show")) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeDeclarationModal();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    var nodes = getFocusable(els.modal);
+    if (!nodes.length) return;
+    var first = nodes[0];
+    var last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  [
+    els.firstName, els.lastName, els.relationship, els.email,
+    els.phone, els.signature, els.cAuthority, els.cRead, els.cVoluntary
+  ].forEach(function (el) {
+    el.addEventListener("input", refreshSubmitState);
+    el.addEventListener("change", refreshSubmitState);
+  });
+
+  els.form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    setFormError("");
+    if (!formIsValid()) {
+      setFormError("Please complete all required fields, read the declaration, and tick every confirmation.");
+      refreshSubmitState();
+      return;
+    }
+
+    if (isUiPreview()) {
+      showState("verify");
+      setTimeout(function () { showState("success"); }, 600);
+      return;
+    }
+
+    if (!consentToken || !TOKEN_RE.test(consentToken)) {
+      clearTokenAndRedirect();
+      return;
+    }
+    if (!consentVersion) {
+      setFormError("Consent version is missing. Please reopen this page from the dashboard.");
+      return;
+    }
+
+    els.submit.classList.add("btn-loading");
+    els.submit.disabled = true;
+
+    var payload = {
+      token: consentToken,
+      guardian_first_name: els.firstName.value.trim(),
+      guardian_last_name: els.lastName.value.trim(),
+      relationship: els.relationship.value,
+      email: els.email.value.trim(),
+      phone: els.phone.value.trim(),
+      signature_name: els.signature.value.trim(),
+      consent_version: consentVersion,
+      confirmations: {
+        authority: true,
+        declaration_read: true,
+        voluntary: true
+      },
+      /* Set once guardian verification step exists (Kgodisho) */
+      verification_reference: null
+    };
+
+    try {
+      showState("verify");
+      var result = await submitConsent(payload);
+      if (result.ok && result.data && result.data.success === true) {
+        consentToken = null;
+        showState("success");
+        return;
+      }
+      if (result.status === 401 || result.status === 403 || result.status === 410) {
+        consentToken = null;
+        showState("expired");
+        return;
+      }
+      if (result.status === 422 && result.data && result.data.code === "verification_required") {
+        showState("form");
+        setFormError(result.data.error || "Guardian verification is required before consent can be approved.");
+        refreshSubmitState();
+        return;
+      }
+      showState("form");
+      setFormError((result.data && result.data.error) || "Submission failed. Please check your details and try again.");
+      refreshSubmitState();
+    } catch (_) {
+      showState("form");
+      setFormError("Network error. Please try again.");
+      refreshSubmitState();
+    } finally {
+      els.submit.classList.remove("btn-loading");
+    }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

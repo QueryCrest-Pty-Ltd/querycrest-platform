@@ -434,3 +434,21 @@ entrypoint = "./functions/accommodation/index.ts"
 # Specifies static files to be bundled with the function. Supports glob patterns.
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/accommodation/*.html" ]
+
+# Parental consent — JWT checked inside generateConsentToken via dashboard session
+[functions.generateConsentToken]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/generateConsentToken/index.ts"
+
+# Custom consent token only
+[functions.validateConsentToken]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/validateConsentToken/index.ts"
+
+# Custom consent token only
+[functions.submitParentalConsent]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/submitParentalConsent/index.ts"
